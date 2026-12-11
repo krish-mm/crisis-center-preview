@@ -264,6 +264,93 @@
 	background: linear-gradient(180deg, transparent 55%, rgba(9, 24, 39, 0.35) 100%);
 }
 
+/* ---- Arch photo: two hands reach toward each other, then a small heart ----
+   Same technique as /home-animated/: sky plate, top half, bottom half, full photo.
+   The halves start slightly apart and glide together; the full photo fades in as they
+   meet, so the end state is exactly her original picture. Calm, no flashing. */
+.ccm-arch--hands .ccm-arch__stage,
+.ccm-arch--hands .ccm-arch__layers { position: absolute; inset: 0; }
+.ccm-arch--hands .ccm-arch__stage {
+	transform-origin: 50% 50%;
+	animation: ccm-arch-zoom 24s ease-in-out 5.2s infinite alternate;
+}
+.ccm-arch--hands .ccm-arch__layers { will-change: transform; }
+.ccm-arch--hands img {
+	position: absolute;
+	left: 0;
+	top: -6%;            /* same crop as before: 115% tall, object-position 50% 40% */
+	width: 100%;
+	height: 115%;
+	object-fit: cover;
+	object-position: 50% 40%;
+}
+@keyframes ccm-arch-zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes ccm-arch-top {
+	from { transform: translateY(-7%); opacity: 0; }
+	18%  { opacity: 1; }
+	to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes ccm-arch-bottom {
+	from { transform: translateY(7%); opacity: 0; }
+	18%  { opacity: 1; }
+	to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes ccm-arch-full { from { opacity: 0; } to { opacity: 1; } }
+.ccm-arch__half {
+	animation-duration: 4.2s;
+	animation-timing-function: cubic-bezier(0.4, 0.05, 0.25, 1);
+	animation-fill-mode: both;
+	animation-delay: 0.5s;
+}
+.ccm-arch__half--top {
+	animation-name: ccm-arch-top;
+	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 44%, transparent 51%);
+	        mask-image: linear-gradient(to bottom, #000 0, #000 44%, transparent 51%);
+}
+.ccm-arch__half--bottom {
+	animation-name: ccm-arch-bottom;
+	-webkit-mask-image: linear-gradient(to top, #000 0, #000 44%, transparent 51%);
+	        mask-image: linear-gradient(to top, #000 0, #000 44%, transparent 51%);
+}
+.ccm-arch__full { animation: ccm-arch-full 1s ease-out 4s both; }
+
+/* Heart between the fingertips. Sits above the parallax layers so it stays put. */
+.ccm-arch__heart {
+	position: absolute;
+	left: 50%;
+	top: 51.5%;          /* middle of the gap between the hands */
+	width: clamp(34px, 11%, 48px);
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	z-index: 2;
+	pointer-events: none;
+}
+.ccm-arch__glow {
+	position: absolute;
+	inset: -110%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(252, 239, 240, 0.85) 0%, rgba(252, 239, 240, 0.35) 45%, transparent 72%);
+	opacity: 0;
+	animation: ccm-arch-glow-in 1.4s ease-out 4.4s forwards, ccm-arch-glow-breathe var(--ccm-breath) ease-in-out 5.8s infinite;
+}
+.ccm-arch__heart svg {
+	position: absolute;
+	inset: 8%;
+	width: 84%;
+	height: 84%;
+	fill: var(--ccm-coral);
+	stroke: var(--ccm-white);
+	stroke-width: 1.2;
+	filter: drop-shadow(0 2px 6px rgba(9, 24, 39, 0.35));
+	opacity: 0;
+	transform: scale(0.4);
+	animation: ccm-arch-heart-in 1.2s cubic-bezier(0.2, 0.8, 0.3, 1.15) 4.3s forwards, ccm-arch-heart-breathe var(--ccm-breath) ease-in-out 5.8s infinite;
+}
+@keyframes ccm-arch-glow-in { to { opacity: 0.9; } }
+@keyframes ccm-arch-glow-breathe { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.06); } }
+@keyframes ccm-arch-heart-in { to { opacity: 1; transform: scale(1); } }
+@keyframes ccm-arch-heart-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+
 /* Cursor-follow glow (desktop, fine pointer; JS sets --mx / --my). */
 .ccm-hero__glow {
 	position: absolute;
@@ -686,6 +773,9 @@
 	.cc-home-modern footer.wp-block-template-part { padding-bottom: var(--ccm-dock-h); }
 	/* Site popup: lift it above the dock on this page only. */
 	.cc-home-modern .cc-support { bottom: calc(var(--ccm-dock-h) + 12px + env(safe-area-inset-bottom, 0px)); }
+	/* Phones: the popup and its heart launcher sit just above the help bar, below the
+	   subtitle and the new heart in the photo, so the two hearts are never confused. */
+	.cc-home-modern .cc-support { bottom: calc(var(--ccm-dock-h) + 6px + env(safe-area-inset-bottom, 0px)); }
 	.cc-home-modern .cc-support__card { max-height: calc(100vh - 260px); max-height: calc(100dvh - 260px); }
 }
 
@@ -756,6 +846,11 @@
 		transition: none !important;
 	}
 	.ccm-js [data-reveal] { opacity: 1; transform: none; }
+	.ccm-arch__half,
+	.ccm-arch__plate { display: none; }
+	.ccm-arch__full { opacity: 1; }
+	.ccm-arch__glow { opacity: 0.8; }
+	.ccm-arch__heart svg { opacity: 1; transform: none; }
 	.ccm-ripples span { opacity: 0.35; }
 	.ccm-ripples span:nth-child(2) { transform: scale(1.15); opacity: 0.22; }
 	.ccm-ripples span:nth-child(3) { transform: scale(1.3); opacity: 0.12; }
@@ -765,4 +860,61 @@
 
 @media print {
 	.ccm-dock, .ccm-hero__glow, .ccm-orb, .ccm-ripples, .ccm-wave { display: none; }
+}
+
+/* ==========================================================================
+   Phone help bar (<= 960px): always on screen from the first load.
+   "Call 988" + "Talk to us" (opens the We're here for you popup as a bottom sheet).
+   The separate floating heart launcher is hidden here; the bar's button replaces it.
+   ========================================================================== */
+.ccm-dock__lbl-phone,
+.ccm-dock__talk { display: none; }
+.cc-home-modern .ccm-text-row { display: none; } /* "Text 988" is a phone option */
+@media (max-width: 960px) { .cc-home-modern .ccm-text-row { display: list-item; } }
+.ccm-dock__talk svg { width: 20px; height: 20px; flex: none; }
+button.ccm-dock__btn { border: 0; font-family: inherit; cursor: pointer; }
+
+@media (max-width: 960px) {
+	.ccm-dock,
+	.ccm-dock.is-tucked {
+		opacity: 1;
+		transform: none;
+		visibility: visible;
+		pointer-events: auto;
+	}
+	.ccm-dock__lbl-desktop,
+	.ccm-dock__line2 { display: none; }
+	.ccm-dock__lbl-phone { display: inline; }
+	.ccm-dock__talk { display: inline-flex; background: rgba(230, 248, 253, 0.14); box-shadow: inset 0 0 0 1.5px rgba(230, 248, 253, 0.45); }
+	.ccm-dock__talk[aria-expanded="true"] { background: rgba(230, 248, 253, 0.28); }
+	.ccm-dock__btn--primary { flex: 1 1 0; }
+	.ccm-dock__talk { flex: 1 1 0; }
+
+	/* No floating heart launcher on this page on phones/portrait tablets. */
+	.cc-home-modern .cc-support__launcher { display: none !important; }
+
+	/* Popup as a bottom sheet, full width, sitting just above the help bar. */
+	.cc-home-modern .cc-support {
+		z-index: 110;        /* above the sticky header (100), so the sheet's title and X are never covered */
+		left: 0;
+		right: 0;
+		bottom: calc(var(--ccm-dock-h) + env(safe-area-inset-bottom, 0px));
+		transform: none;
+	}
+	.cc-home-modern .cc-support__card {
+		width: 100%;
+		max-width: none;
+		border-radius: 22px 22px 0 0;
+		border-bottom: 0;
+		max-height: calc(100vh - 230px);
+		max-height: calc(100dvh - 230px);
+		box-shadow: 0 -12px 40px rgba(9, 24, 39, 0.3);
+	}
+	.cc-home-modern .cc-support.is-open .cc-support__card { animation-name: ccm-sheet-in; }
+	/* Text 988 row, added by home-modern.js right under the 988 call row. */
+	.cc-home-modern .cc-support__call--text { background: var(--wp--preset--color--accent-light); }
+}
+@keyframes ccm-sheet-in {
+	from { opacity: 0; transform: translateY(40px); }
+	to   { opacity: 1; transform: none; }
 }

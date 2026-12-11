@@ -10,14 +10,61 @@
 	/* ---- Help dock: tuck it away only while the hero help card is visible ---- */
 	var dock = document.querySelector( '.ccm-dock' );
 	var help = document.querySelector( '.ccm-help' );
+	var phoneBar = window.matchMedia( '(max-width: 960px)' );
 	if ( dock && help && 'IntersectionObserver' in window ) {
 		dock.classList.add( 'is-tucked' );
 		var head = document.querySelector( 'header.wp-block-template-part' );
 		var top = head ? Math.round( head.getBoundingClientRect().height ) : 0;
 		new IntersectionObserver( function ( entries ) {
-			entries.forEach( function ( e ) { dock.classList.toggle( 'is-tucked', e.intersectionRatio > 0.6 ); } );
+			entries.forEach( function ( e ) { dock.classList.toggle( 'is-tucked', ! phoneBar.matches && e.intersectionRatio > 0.6 ); } );
 		}, { threshold: [ 0, 0.6, 1 ], rootMargin: '-' + top + 'px 0px 0px 0px' } ).observe( help );
 	}
+
+	/* ---- Phones: "Talk to us" in the help bar opens the support popup as a bottom sheet.
+	   Also adds a "Text 988" option (sms:988) under the 988 call row, on this page only. ---- */
+	( function () {
+		if ( document.readyState === 'loading' ) { document.addEventListener( 'DOMContentLoaded', setup ); } else { setup(); }
+		function setup() {
+		var talk = document.querySelector( '.ccm-dock__talk' );
+		var root = document.querySelector( '.cc-support' );
+		if ( ! talk || ! root ) { if ( talk ) { talk.hidden = true; } return; }
+		var card = root.querySelector( '.cc-support__card' );
+		var closeBtn = root.querySelector( '.cc-support__close' );
+		var list = root.querySelector( '.cc-support__list' );
+		var first = list && list.querySelector( 'li' );
+		if ( first && ! list.querySelector( '.cc-support__call--text' ) ) {
+			var li = document.createElement( 'li' );
+			li.className = 'ccm-text-row';
+			li.innerHTML = '<a class="cc-support__call cc-support__call--text" href="sms:988" aria-label="Text 988">' +
+				'<span class="cc-support__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>' +
+				'<span class="cc-support__text"><span class="cc-support__name">988 Suicide &amp; Crisis Lifeline</span>' +
+				'<span class="cc-support__num">Text 988</span></span>' +
+				'<span class="cc-support__note">24/7</span></a>';
+			first.parentNode.insertBefore( li, first.nextSibling );
+		}
+		function isOpen() { return ! card.hidden; }
+		function sync() { talk.setAttribute( 'aria-expanded', isOpen() ? 'true' : 'false' ); }
+		new MutationObserver( sync ).observe( card, { attributes: true, attributeFilter: [ 'hidden' ] } );
+		talk.addEventListener( 'click', function () {
+			if ( isOpen() ) { closeBtn.click(); talk.focus(); return; }
+			var launcher = root.querySelector( '.cc-support__launcher' );
+			if ( launcher ) {
+				var wasHidden = launcher.hidden;
+				launcher.hidden = false;
+				launcher.click();           // the popup's own open-from-launcher path
+				launcher.hidden = wasHidden;
+			}
+			sync();
+		} );
+		// Tap outside the sheet (and outside the bar) closes it, on phones only.
+		document.addEventListener( 'click', function ( e ) {
+			if ( ! phoneBar.matches || ! isOpen() ) { return; }
+			if ( root.contains( e.target ) || ( dock && dock.contains( e.target ) ) ) { return; }
+			closeBtn.click();
+		} );
+		sync();
+			}
+	} )();
 
 	function showAll() {
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-reveal]' ), function ( el ) { el.classList.add( 'is-in' ); } );
@@ -68,7 +115,7 @@
 			if ( r.bottom < 0 || r.top > vh ) { return; }
 			var f = parseFloat( fig.getAttribute( 'data-parallax' ) ) || 0.05;
 			var offset = ( r.top + r.height / 2 - vh / 2 ) * f;
-			var img = fig.querySelector( 'img' );
+			var img = fig.querySelector( '.ccm-arch__layers' ) || fig.querySelector( 'img' );
 			if ( img ) { img.style.transform = 'translate3d(0,' + ( -offset - r.height * 0.07 ).toFixed( 1 ) + 'px,0)'; }
 		} );
 	}

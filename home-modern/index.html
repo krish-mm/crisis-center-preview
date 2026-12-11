@@ -88,7 +88,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 </style>
 <link rel='stylesheet' id='crisis-center-style-css' href='https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/style.css?ver=1797022622' media='all' />
 <link rel='stylesheet' id='cc-support-popup-css' href='https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/css/support-popup.css?ver=1797021630' media='all' />
-<link rel='stylesheet' id='cc-home-modern-css' href='https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/css/home-modern.css?ver=1797021212' media='all' />
+<link rel='stylesheet' id='cc-home-modern-css' href='https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/css/home-modern.css?ver=1797024900' media='all' />
 
 <meta name="generator" content="WordPress 7.1" />
 <link rel="canonical" href="https://krishm.com/crisis-center-preview/home-modern/" />
@@ -229,8 +229,19 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <div class="ccm-hero__visual" aria-hidden="false">
   <div class="ccm-orb" aria-hidden="true"><span class="ccm-orb__core"></span><span class="ccm-orb__halo"></span></div>
   <div class="ccm-ripples" aria-hidden="true"><span></span><span></span><span></span></div>
-  <figure class="ccm-arch" data-parallax="0.06">
-    <img src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/1.jpg" alt="A hand reaching down towards another hand reaching up, against a blue sky" width="1200" height="1600" fetchpriority="high" decoding="async">
+  <figure class="ccm-arch ccm-arch--hands" data-parallax="0.06">
+    <div class="ccm-arch__stage">
+      <div class="ccm-arch__layers">
+        <img fetchpriority="high" class="ccm-arch__plate" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/hands-sky-plate.jpg" alt="" aria-hidden="true" width="600" height="800" decoding="async">
+        <img class="ccm-arch__half ccm-arch__half--top" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/1.jpg" alt="" aria-hidden="true" width="1200" height="1600" decoding="async">
+        <img class="ccm-arch__half ccm-arch__half--bottom" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/1.jpg" alt="" aria-hidden="true" width="1200" height="1600" decoding="async">
+        <img class="ccm-arch__full" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/1.jpg" alt="A hand reaching down towards another hand reaching up, against a blue sky" width="1200" height="1600" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+    <div class="ccm-arch__heart" aria-hidden="true">
+      <span class="ccm-arch__glow"></span>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
   </figure>
 </div>
 
@@ -450,15 +461,15 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <div class="ccm-join__cards">
   <a class="ccm-join-card" href="/crisis-center-preview/donate/" data-reveal style="--d:0ms">
     <img src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/13.jpg" alt="Supporters at a Crisis Center event raising up blue glowsticks" loading="lazy" decoding="async">
-    <span class="ccm-join-card__label">Donate<img decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-heart.svg" alt="" width="22" height="22"></span>
+    <span class="ccm-join-card__label">Donate<img loading="lazy" decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-heart.svg" alt="" width="22" height="22"></span>
   </a>
   <a class="ccm-join-card" href="/crisis-center-preview/volunteer/" data-reveal style="--d:110ms">
     <img src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/14.jpg" alt="A volunteer talking on a headset in the call center" loading="lazy" decoding="async">
-    <span class="ccm-join-card__label">Volunteer<img decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-people.svg" alt="" width="22" height="22"></span>
+    <span class="ccm-join-card__label">Volunteer<img loading="lazy" decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-people.svg" alt="" width="22" height="22"></span>
   </a>
   <a class="ccm-join-card" href="/crisis-center-preview/resources/" data-reveal style="--d:220ms">
     <img src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/cc/photos/15.jpg" alt="Two people reviewing printed materials together" loading="lazy" decoding="async">
-    <span class="ccm-join-card__label">Learn<img decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-learn.svg" alt="" width="22" height="22"></span>
+    <span class="ccm-join-card__label">Learn<img loading="lazy" decoding="async" src="/crisis-center-preview/wp-content/themes/crisis-center/assets/images/icon-learn.svg" alt="" width="22" height="22"></span>
   </a>
 </div>
 
@@ -476,8 +487,9 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 <aside class="ccm-dock" aria-label="We’re here to help, 24/7.">
   <p class="ccm-dock__status"><span class="ccm-live" aria-hidden="true"></span><span class="ccm-dock__text">We’re here to help, 24/7.</span></p>
-  <a class="ccm-dock__btn ccm-dock__btn--primary" href="tel:988" aria-label="Call the 988 Lifeline"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>988 Lifeline</span></a>
-  <a class="ccm-dock__btn" href="tel:+12053237777" aria-label="Call the Crisis &amp; Suicide Line at 205-323-7777"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>205-323-7777</span></a>
+  <a class="ccm-dock__btn ccm-dock__btn--primary" href="tel:988" aria-label="Call the 988 Lifeline"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span class="ccm-dock__lbl-desktop">988 Lifeline</span><span class="ccm-dock__lbl-phone">Call 988</span></a>
+  <a class="ccm-dock__btn ccm-dock__line2" href="tel:+12053237777" aria-label="Call the Crisis &amp; Suicide Line at 205-323-7777"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><span>205-323-7777</span></a>
+  <button type="button" class="ccm-dock__btn ccm-dock__talk" data-cc-support-open aria-controls="cc-support-card" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Talk to us</span></button>
 </aside>
 
 </div>
@@ -550,7 +562,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <script id="crisis-center-interactions-js" src="https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/js/theme-interactions.js?ver=0.1.5"></script>
 <script id="crisis-center-resource-carousel-js" src="https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/js/resource-carousel.js?ver=0.1.5"></script>
 <script id="cc-support-popup-js" src="https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/js/support-popup.js?ver=1797022642"></script>
-<script id="cc-home-modern-js" src="https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/js/home-modern.js?ver=1797021140"></script>
+<script id="cc-home-modern-js" src="https://krishm.com/crisis-center-preview/wp-content/themes/crisis-center/assets/js/home-modern.js?ver=1797024551"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://krishm.com/crisis-center-preview/wp-includes/js/wp-emoji-release.min.js?ver=7.1"}}
 </script>
