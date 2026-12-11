@@ -2183,12 +2183,19 @@ section.cc-search .wp-block-search__button {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: 30px;
+		gap: 20px;
 		min-height: auto;
 		padding-left: 0;
 	}
-	.cc-hero__info { width: auto; max-width: none; flex: none; gap: 30px; padding: 25px 28px 0; }
-	.cc-help-card { align-self: stretch; }
+	.cc-hero__info { width: auto; max-width: none; flex: none; gap: 20px; padding: 16px 28px 0; }
+	.cc-help-card { align-self: stretch; padding: 20px; }
+	.cc-help-card__lines { gap: 12px; align-self: stretch; }
+	/* Hero help-card pills: one line each so the 988 button lands on the first screen. */
+	.cc-help-card .cc-pill-line .wp-block-button__link {
+		font-size: clamp(0.8125rem, 4.2vw, 1.25rem) !important; /* beats has-large-font-size */
+		padding: 12px 14px;
+		white-space: nowrap;
+	}
 	.cc-hero__media { width: 100%; max-width: none; flex: none; align-self: stretch; aspect-ratio: 430 / 247; }
 
 	/* ---- CTA bar: stacked, centered (Figma node 772:2198, 3 pills stacked).
@@ -2205,6 +2212,9 @@ section.cc-search .wp-block-search__button {
 	   Row must be full-width: .cc-services uses align-items:center, which would
 	   otherwise shrink-to-fit the row and let the track expand to the cards'
 	   full content width (horizontal overflow). */
+	/* Full-bleed band: width:100% stops short of the right edge when the section sits in
+	   the padded post-content wrapper (white strip). auto lets the negative margins bleed it. */
+	.cc-services { width: auto; }
 	.cc-services__row { gap: 10px; width: 100%; }
 	.cc-services__track {
 		flex: 1 1 0;
@@ -2214,7 +2224,9 @@ section.cc-search .wp-block-search__button {
 		padding: 10px 0; /* Figma track pads the cards vertically only */
 		scroll-snap-type: x mandatory;
 	}
-	.cc-card { flex: 0 0 100%; width: 100%; scroll-snap-align: start; }
+	/* min-width:0 clears the 286px desktop floor, otherwise the card stays 286px inside
+	   a ~210px track and gets clipped on the right. */
+	.cc-card { flex: 0 0 100%; width: 100%; min-width: 0; scroll-snap-align: start; }
 	.cc-scroll-btn {
 		position: relative;
 		width: 44px;  /* Figma shows 32px; raised to the 44px touch minimum */
@@ -2259,15 +2271,17 @@ section.cc-search .wp-block-search__button {
 
 	/* ---- Mobile header (Figma Template Page node 888:2410–888:2414). ---- */
 	header .has-primary-dark-background-color {
-		padding-top: 8px !important;
-		padding-bottom: 8px !important;
+		padding-top: 2px !important; /* slim exit bar: the 44px button sets its height */
+		padding-bottom: 2px !important;
 	}
 	.quick-exit .wp-block-button__link {
 		font-size: 0.875rem; /* 14px — node 888:2413 */
 	}
 	.cc-nav-bar {
-		padding: 20px 25px !important; /* node 888:2414 */
+		padding: 12px 25px !important; /* node 888:2414 is 20px; slimmed so the first screen shows more */
+		gap: 10px;
 	}
+	.cc-header-logo { display: inline-flex; align-items: center; min-height: 44px; }
 	.cc-header-logo__mark {
 		width: 40px;
 		height: 40px;
@@ -2284,7 +2298,7 @@ section.cc-search .wp-block-search__button {
 	.header-cta .wp-block-button__link {
 		font-size: 0.875rem; /* 14px — nodes 888:2419–888:2421 */
 		padding: 8px 20px;
-		min-height: 33px;
+		min-height: 44px; /* touch target */
 	}
 	.header-cta .wp-block-button__link.wp-element-button {
 		justify-content: center;
@@ -2449,7 +2463,7 @@ section.cc-search .wp-block-search__button {
 	.header-cta .wp-block-button__link {
 		font-size: clamp(0.6875rem, 1.8vw + 0.4rem, 0.875rem); /* ~13px at 390 */
 		padding: 6px clamp(0.5rem, 2.5vw + 0.25rem, 1.25rem);
-		min-height: 30px;
+		min-height: 44px; /* touch target (was 30px) */
 		box-sizing: border-box;
 	}
 }
@@ -3400,8 +3414,12 @@ main.cc-resources > .wp-block-post-content > * {
 		width: 100%;
 		max-width: 100%;
 		box-sizing: border-box;
-		font-size: 1.125rem; /* 18px */
-		white-space: normal;
+		/* One line at 320-430px: the font scales with the screen instead of wrapping
+		   mid-number ("205-" / "323-7777"). 4.2vw = ~16px at 390, ~15px at 360. */
+		font-size: clamp(0.8125rem, 4.2vw, 1.125rem);
+		padding: 12px 14px;
+		min-height: 44px;
+		white-space: nowrap;
 		text-align: center;
 	}
 
@@ -3750,4 +3768,51 @@ footer a,
 	.cc-x-ideas { grid-template-columns: 1fr; }
 	.cc-x-contact { grid-template-columns: 1fr; }
 	.cc-about-faq__inner > .cc-gethelp-media { flex-basis: auto; width: 100%; }
+}
+
+/* --- Phone pass: readable partner logos, heading sizes, tap targets, small text ----
+   Everything below is inside the phone breakpoint (<=48em); desktop is untouched. */
+@media (max-width: 48em) {
+
+	/* Partner logos: the strip is one wide image. At 100% width it shrinks to ~24px tall and
+	   is unreadable, so give it a fixed readable height and let the row scroll sideways. */
+	section:has(> .cc-partners__strip),
+	div:has(> .cc-partners__strip) {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	img.cc-partners__strip,
+	.cc-x-partners img.cc-partners__strip {
+		display: block;
+		width: auto;
+		max-width: none;
+		height: 64px;
+		aspect-ratio: auto;
+		align-self: flex-start; /* inside the flex column on /about/ and /partners/, stretch would squash it */
+		flex: none;
+	}
+
+	/* Long statement headings (Our mission / Our Vision / Our Values) ran 5-8 lines at 34px. */
+	.cc-x-section__title { font-size: 1.75rem; line-height: 1.2; } /* 28px */
+
+	/* Footer: links, social icons and logo were 17-32px tall. 44px targets, same look. */
+	.cc-footer__nav .wp-block-navigation-item__content { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+	.cc-footer__social .wp-social-link a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+	.cc-footer-logo { display: inline-flex; align-items: center; min-height: 44px; }
+	.cc-footer__copyright { font-size: 14px !important; }
+
+	/* Small text: person-card titles 13px -> 14px, resource tags 10px -> 12px. */
+	.cc-x-person__title { font-size: 0.875rem; }
+	.cc-resource-card__tags li { font-size: 0.75rem; }
+
+	/* Resources + forms + Donate links: 44px touch targets. */
+	.cc-resource-card__toggle,
+	.cc-filter__trigger,
+	.cc-resource-card__action,
+	section.cc-search .cc-search__input,
+	.cc-resources-hero .cc-search__input,
+	.cc-x-form input,
+	.cc-x-form button { min-height: 44px; box-sizing: border-box; }
+	.cc-topics__nav { width: 44px; height: 44px; }
+	.cc-x-card__link a { display: inline-block; padding-block: 13px; } /* Donate "GIVE HERE" */
 }

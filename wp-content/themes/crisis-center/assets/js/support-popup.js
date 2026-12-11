@@ -7,8 +7,9 @@
 
 	var KEY = 'ccSupportPopupClosed';
 	var DELAY = 3500;
-	// Phones and small tablets (48em = 768px): never auto-open; start collapsed as the heart launcher.
-	var phone = window.matchMedia( '(max-width: 48em)' );
+	// Phones and portrait tablets (60em = 960px, where /home-modern/ stacks; Home stacks at 768px):
+	// never auto-open; start collapsed as the heart launcher. Desktop above 960px is unchanged.
+	var phone = window.matchMedia( '(max-width: 60em)' );
 
 	// Numbers as linked on the site: crisis line bar (tel:+12053237777, tel:+12053237273, tel:988),
 	// /youth-talk-line/ (tel:+12053285465).
