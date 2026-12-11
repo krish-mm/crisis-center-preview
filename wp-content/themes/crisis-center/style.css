@@ -1,0 +1,3745 @@
+/*
+Theme Name: Crisis Center
+Author: Develop for Good — Crisis Center team
+Description: Custom WordPress block theme for the Crisis Center website redesign.
+Version: 0.1.5
+Requires at least: 6.6
+Requires PHP: 7.4
+Text Domain: crisis-center
+*/
+
+/* Sticky header template part — keeps utility bar and main nav visible while scrolling.
+   .wp-site-blocks is already full-bleed (no horizontal padding), so header/footer
+   are simply 100% wide. Avoid 100vw — it includes the scrollbar gutter. */
+header.wp-block-template-part,
+footer.wp-block-template-part {
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+	box-sizing: border-box;
+}
+
+header.wp-block-template-part {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+header.wp-block-template-part .alignfull {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* Full-bleed sections inside landing/template pages */
+main.cc-landing > .alignfull,
+main.cc-template > .alignfull,
+main.cc-resources > .alignfull,
+main.cc-page > .alignfull,
+main.cc-page > .wp-block-post-content > .alignfull {
+	width: auto;
+	max-width: none;
+	margin-left: calc(-1 * var(--wp--style--root--padding-left, 0px));
+	margin-right: calc(-1 * var(--wp--style--root--padding-right, 0px));
+	box-sizing: border-box;
+}
+
+/* Nav CTA pills — Figma buttons use a 1000px (fully rounded) radius. No border-radius slug exists in
+   theme.json (global button radius is 6px), so the pill shape is applied here in CSS.
+   Figma pill spec (node 156:716): padding 12x20, League Spartan Medium (500) 22px, gap 30 between pills. */
+.header-cta .wp-block-button {
+	flex-shrink: 0;
+}
+
+.header-cta .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	border-radius: 9999px;
+	padding: 12px 20px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+/* Figma outline pills are 1px secondary border on grey-light (WP outline default is 2px currentColor). */
+.header-cta .is-style-outline .wp-block-button__link {
+	border: 1px solid var(--wp--preset--color--secondary);
+	background-color: var(--wp--preset--color--grey-light);
+}
+
+/* 25px trailing icons inside Donate / Volunteer pills (Figma gap 5px). SVGs exported from Figma. */
+.header-cta-donate .wp-block-button__link::after,
+.header-cta-volunteer .wp-block-button__link::after {
+	content: "";
+	display: inline-block;
+	flex-shrink: 0;
+	width: 25px;
+	height: 25px;
+	margin-left: 5px;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.header-cta-donate .wp-block-button__link::after {
+	background-image: url("assets/images/icon-donate.svg");
+}
+
+.header-cta-volunteer .wp-block-button__link::after {
+	background-image: url("assets/images/icon-volunteer.svg");
+}
+
+/* Header logo — Figma "Crisis Center Logo" (node 196:1658): 50px mark + 10px gap +
+   two-line "CRISIS CENTER" in League Spartan Bold 22px, all in primary.
+   The mark itself is a PLACEHOLDER: the Figma icon exported as an empty alpha mask,
+   so the real logo image still needs to be provided. */
+.cc-header-logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+}
+
+.cc-header-logo__mark {
+	width: 50px;
+	height: 50px;
+	flex-shrink: 0;
+	border-radius: 50%;
+}
+
+.cc-header-logo__text {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary);
+}
+
+/* Desktop header (Figma Template Page V1, node 802:3755): logo + inline nav
+   links on the left cluster (875px), CTA pills on the right — one row.
+   Default until 88em, where nav collapses to hamburger (see responsive pass). */
+.cc-nav-bar {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: clamp(0.75rem, 2vw, 1.875rem); /* 12px → 30px */
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow-x: clip;
+}
+
+/* Force inline nav on wide viewports (beats core's ≥600px overlay). Exclude
+   .is-menu-open so the hamburger overlay (≤88em) can still use core modal styles. */
+.cc-nav-bar .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: none !important;
+}
+
+.cc-nav-bar .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+	display: block !important;
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	transform: none !important;
+	background: transparent !important;
+}
+
+.cc-nav-bar .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-container-content {
+	display: block !important;
+	padding: 0 !important;
+}
+
+.cc-nav-brand {
+	display: flex;
+	flex: 1 1 auto;
+	max-width: 875px;
+	align-items: center;
+	gap: clamp(0.75rem, 2vw, 1.875rem);
+	min-width: 0;
+}
+
+.cc-header-logo__text {
+	font-size: 1.6875rem; /* 27px — Figma Logo node 196:1663 */
+	line-height: 0.8;
+}
+
+.cc-nav-brand > .wp-block-navigation {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cc-nav-brand > .wp-block-navigation .wp-block-navigation__container {
+	justify-content: center;
+	gap: clamp(0.5rem, 1.5vw, 1.875rem); /* 8px → 30px */
+	flex-wrap: nowrap;
+}
+
+.header-cta {
+	display: flex;
+	flex: 0 0 auto;
+	flex-shrink: 0;
+	min-width: 0;
+	justify-content: flex-end;
+	margin-left: auto;
+	/* Fixed gap (Figma / blockGap 30px) — do not clamp or space-between as the
+	   viewport shrinks; the pills stay a constant distance apart. */
+	gap: 1.875rem; /* 30px */
+}
+
+/* Figma tabs each carry 10px padding inside the gap (scales down on narrow desktops). */
+header .wp-block-navigation .wp-block-navigation-item__content {
+	padding: clamp(4px, 0.75vw, 10px);
+}
+
+/* Quick Exit */
+.quick-exit .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border-color: transparent;
+	background-color: transparent;
+	padding: 0;
+	line-height: 1; /* tighter box so flex center matches glyph midline */
+}
+
+.quick-exit .wp-block-button__link::before {
+	content: "";
+	display: block;
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	/* League Spartan sits high in the em box; nudge icon up to match caps. */
+	transform: translateY(-0.08em);
+	background: url("assets/images/icon-exit.svg") center / contain no-repeat;
+}
+
+/* ============================================================================
+   Landing page (front-page.html) — desktop-only pass.
+   Figma source: Landing Page V1 (node 156:680).
+   Values not available as theme.json tokens are hardcoded and documented here:
+   - Section padding 112px (vertical) / 138px (horizontal) — no matching spacing slug.
+   - Landing font sizes 63 / 53 / 43 / 34 / 27 / 24 / 18px — no matching font-size slugs
+	 (22px uses --large, 14px uses --small).
+   - Figma "SemiBold 600" headings rendered at weight 500 (600 is not served for
+	 League Spartan; per spec headings override to 500).
+   - Shadows: Figma drop shadows have no theme.json shadow presets.
+   - Border radii 15 / 16 / 20 / 8px and 9999px pills — no radius tokens exist.
+   ========================================================================== */
+
+/* Kill WordPress block-gap margins inside the landing page; spacing is done
+   with flex/grid gap to match Figma exactly. */
+main.cc-landing > *,
+main.cc-landing > .wp-block-post-content > *,
+.cc-page > *,
+.cc-page > .wp-block-post-content > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.cc-landing .wp-block-group > *,
+.cc-landing h1,
+.cc-landing h2,
+.cc-landing p {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+.cc-page .wp-block-group > *,
+.cc-page h1,
+.cc-page h2,
+.cc-page p {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* --- Shared pieces ------------------------------------------------------- */
+
+/* Pill buttons: Figma pills are 22px League Spartan Medium, 12x20 padding, fully rounded. */
+.cc-landing .wp-block-button__link,
+.cc-template .wp-block-button__link {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	padding: 12px 20px;
+	border-radius: 9999px;
+}
+
+.cc-eyebrow {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	/* Body/label text: px→rem, no clamp (Figma mobile 14px, node 458:181/231). */
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary);
+	text-align: center;
+}
+
+.cc-eyebrow--accent {
+	color: var(--wp--preset--color--accent);
+}
+
+.cc-quote {
+	/* Figma: "Playfair Display" Regular 24 — font not served by the theme; serif fallback. */
+	font-family: "Playfair Display", Georgia, serif;
+	font-weight: 400;
+	/* Display quote 24px → mobile 18px (Quote Small Regular, node 458:224). Saturates at 1280px. */
+	font-size: clamp(1.125rem, 0.9353rem + 0.7059vw, 1.5rem); /* 18px → 24px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-attribution {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-quote--center,
+.cc-attribution--center {
+	text-align: center;
+}
+
+/* Responsive-safe images inside page content (header/footer template parts excluded). */
+main img {
+	max-width: 100%;
+	height: auto;
+}
+
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.cc-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 44vw;
+	align-items: center;
+	min-height: 741px;
+	/* Section inset 138px → mobile 30px (Hero Info px, node 458:162). Saturates at 1280px. */
+	padding-left: clamp(1.875rem, -1.5397rem + 12.7059vw, 8.625rem); /* 30px → 138px */
+	background-color: var(--wp--preset--color--tertiary-light);
+}
+
+.cc-hero__info {
+	display: flex;
+	flex-direction: column;
+	gap: 1.875rem; /* 30px */
+	width: 100%;
+	max-width: 835px;
+	min-width: 0;
+}
+
+.cc-hero__title {
+	/* Figma "Display Bold": League Spartan 700 / 63px, secondary. Overrides theme.json h1 (800/huge). */
+	font-weight: 700;
+	/* 63px → mobile 43px (node 458:163). Saturates at 1280px. */
+	font-size: clamp(2.6875rem, 2.0551rem + 2.3529vw, 3.9375rem); /* 43px → 63px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-hero__subtitle {
+	/* Figma "H2 Medium": League Spartan 500 / 43px, primary. */
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	/* 43px → mobile 27px (H4 Medium, node 458:164). Saturates at 1280px. */
+	font-size: clamp(1.6875rem, 1.1816rem + 1.8824vw, 2.6875rem); /* 27px → 43px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary);
+	max-width: 620px;
+}
+
+.cc-hero__media {
+	width: 44vw;
+	align-self: stretch;
+	height: auto;
+	position: relative;  
+	overflow: hidden;    
+}
+
+.cc-hero__media img,
+.cc-hero__media .wp-block-image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	margin: 0;
+}
+
+/* "We're here to help, 24/7" card. */
+.cc-help-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	align-self: flex-start;
+	padding: 30px;
+	border-radius: 15px;
+	background-color: var(--wp--preset--color--secondary);
+	/* Figma drop shadow 0 25 25 #00000040 — no shadow preset matches. */
+	box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+}
+
+.cc-help-card__title {
+	/* Figma "H3 Medium": League Spartan 500 / 34px on Grey/Normal (#f7f4ed = grey token). */
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	/* 34px → mobile 27px (node 458:167). Saturates at 1280px. */
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 2.125rem); /* 27px → 34px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--grey);
+}
+
+.cc-help-card__lines {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.6875rem; /* 27px */
+}
+
+.cc-pill-line .wp-block-button__link {
+	/* Figma pill bg #e6f6fd ≈ primary-light token (#e6f8fd); text #091627 ≈ contrast token (#091827). */
+	background-color: var(--wp--preset--color--primary-light);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Consistent interaction states: every clickable control changes within the
+   theme palette and exposes the same visible keyboard focus treatment. */
+.cc-nav-bar .wp-block-navigation-item__content:hover,
+.cc-nav-bar .wp-block-navigation-item__content:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: none;
+}
+
+.cc-pill-line .wp-block-button__link:hover,
+.cc-pill-line .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--primary-darker);
+}
+
+.cc-pill-accent .wp-block-button__link:hover,
+.cc-pill-accent .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--accent-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+.cc-pill-outline .wp-block-button__link:hover,
+.cc-pill-outline .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--primary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-pill-secondary .wp-block-button__link:hover,
+.cc-pill-secondary .wp-block-button__link:focus-visible,
+.cc-scroll-btn:hover,
+.cc-scroll-btn:focus-visible {
+	background-color: var(--wp--preset--color--primary-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+.quick-exit .wp-block-button__link:hover,
+.quick-exit .wp-block-button__link:focus-visible {
+	color: var(--wp--preset--color--secondary-light);
+}
+
+.header-cta > .wp-block-button:not(.header-cta-donate):not(.header-cta-volunteer) .wp-block-button__link:hover,
+.header-cta > .wp-block-button:not(.header-cta-donate):not(.header-cta-volunteer) .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--accent-darker) !important;
+	color: var(--wp--preset--color--grey-light) !important;
+	box-shadow: none;
+}
+
+.header-cta .header-cta-donate .wp-block-button__link:hover,
+.header-cta .header-cta-donate .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--primary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.header-cta .header-cta-volunteer .wp-block-button__link:hover,
+.header-cta .header-cta-volunteer .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-join-card__link a:hover,
+.cc-join-card__link a:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: none;
+}
+
+.cc-card__link a:hover,
+.cc-card__link a:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.cc-help-card .cc-pill-line .wp-block-button__link:hover,
+.cc-help-card .cc-pill-line .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--tertiary);
+}
+
+.cc-search__submit:hover,
+.cc-search__submit:focus-visible,
+.wp-block-search__button:hover,
+.wp-block-search__button:focus-visible {
+	background-color: var(--wp--preset--color--primary-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+/* --- CTA bar under hero --------------------------------------------------- */
+
+.cc-cta-bar {
+	background-color: var(--wp--preset--color--grey-light);
+	/* Vertical stays token; horizontal 138px → mobile 28px. Saturates at 1280px. */
+	padding: 2.5rem clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem); /* 40px / 138px */
+}
+
+.cc-cta-bar__buttons {
+	display: flex;
+	justify-content: center;
+	gap: 2rem; /* 32px */
+}
+
+.cc-pill-accent .wp-block-button__link {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--grey-light);
+}
+
+.cc-pill-outline .wp-block-button__link {
+	background-color: var(--wp--preset--color--grey-light);
+	color: var(--wp--preset--color--secondary);
+	border: 1px solid var(--wp--preset--color--secondary);
+}
+
+.cc-pill-secondary .wp-block-button__link {
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--grey-light);
+	border: 1px solid var(--wp--preset--color--grey-light);
+}
+
+/* --- Programs & Services --------------------------------------------------- */
+
+.cc-services {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	box-sizing: border-box;
+	/* Section padding 112/138px → mobile 25/28px (node 458:179 py-25 px-28). Saturates at 1280px. */
+	padding: clamp(1.5625rem, -1.1882rem + 10.2353vw, 7rem) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem); /* 112px 138px */
+	background-color: var(--wp--preset--color--grey);
+	
+}
+
+.cc-services-carousel-wrapper {
+	width: 100%;
+}
+
+
+.cc-services > .cc-services-carousel-wrapper.alignfull {
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* Standalone carousel patterns on regular pages need the same section shell as
+   the homepage. The nested homepage instance stays visually unchanged. */
+main.cc-page .cc-services-carousel-wrapper {
+	box-sizing: border-box;
+	padding: clamp(1.5625rem, -1.1882rem + 10.2353vw, 7rem) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+	background-color: var(--wp--preset--color--grey);
+}
+
+main.cc-page .cc-services-carousel-wrapper > .cc-services__row {
+	max-width: 1164px;
+}
+
+.cc-services .cc-eyebrow {
+	margin-bottom: 12px;
+}
+
+.cc-services__title {
+	/* Figma "H1 SemiBold" 53px 600 → rendered at 500 (600 not served). */
+	font-weight: 500;
+	/* 53px → mobile 34px (H3 SemiBold, node 458:182). Saturates at 1280px. */
+	font-size: clamp(2.125rem, 1.5243rem + 2.2353vw, 3.3125rem); /* 34px → 53px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	text-align: center;
+	margin-bottom: 48px; /* Approximation: Figma frame is fixed-height with no explicit gap. */
+}
+
+.cc-services__row {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	width: 100%;
+	/* Figma carousel row (~arrow + track + arrow); keeps the unit centered
+	   under the title instead of stretching arrows to the section edges. */
+	max-width: 1164px;
+	margin-inline: auto;
+	/* 50px → mobile 10px (Services Scrollable List gap, node 458:184). Saturates at 1280px. */
+	gap: clamp(0.625rem, -0.6397rem + 4.7059vw, 3.125rem); /* 10px → 50px */
+}
+
+/* Hide end-of-scroll arrows (wired by theme-interactions.js). */
+.cc-scroll-btn--prev.is-scroll-hidden,
+.cc-scroll-btn--next.is-scroll-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Carousel page dots — shared by landing + template services carousels.
+   Scoped under .cc-services so resource-library .cc-pagination pages stay separate. */
+.cc-services-carousel-wrapper .cc-pagination {
+	display: flex;
+	justify-content: center;
+	gap: 5px;
+	margin-top: 25px;
+}
+
+.cc-services-carousel-wrapper .cc-pagination__dot {
+	display: block;
+	width: 10px;
+	height: 10px;
+	flex: 0 0 auto;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--grey-dark);
+	cursor: pointer;
+}
+
+.cc-services-carousel-wrapper .cc-pagination__dot--active {
+	width: 25px;
+	background-color: var(--wp--preset--color--secondary);
+}
+
+/* WP block groups default to column flow; force a horizontal scroll track. */
+.cc-services__track {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 2.5rem; /* 40px — matches the measured JS scroll step (286 card + 40 gap) */
+	padding: 10px;
+	width: 100%;
+	max-width: 958px;
+	min-width: 0;
+	flex: 1 1 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+
+.cc-services__track::-webkit-scrollbar {
+	display: none;
+}
+
+.cc-scroll-btn {
+	width: 55px;
+	height: 55px;
+	flex-shrink: 0;
+	border: none;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--base);
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cc-card {
+	display: flex;
+	flex-direction: column;
+	align-self: flex-start;
+	margin: 0;
+	box-sizing: border-box;
+	flex: 0 0 286px; /* Derived: 246px text width + 20px padding each side. */
+	width: 286px;
+	min-width: 286px;
+	height: 363px;
+	min-height: 363px;
+	border-radius: 16px;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--base);
+	box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.cc-card__media {
+	position: relative;
+	height: 192px;
+	width: 100%;
+	flex-shrink: 0;
+	border: none;
+}
+
+.cc-card__media img,
+.cc-card__media .wp-block-image {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	margin: 0;
+}
+
+.cc-card__media figure {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.cc-card__tag {
+	position: absolute;
+	left: 14px;
+	top: 150px;
+	padding: 4px 8px;
+	border-radius: 8px;
+	background-color: var(--wp--preset--color--grey);
+	border: 1px solid var(--wp--preset--color--grey-light);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	/* Card tag label: px→rem, no clamp (Figma mobile 18px, node I458:187;196:1778). */
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary-dark);
+	white-space: nowrap;
+}
+
+.cc-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 20px;
+	flex: 1;
+	justify-content: flex-start;
+}
+
+.cc-card__text {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	/* Card body text: px→rem, no clamp (Figma mobile 14–18px, node I458:188;196:1761). */
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	margin-bottom: auto;
+	min-height: 4.8em;
+	margin-block-start: 0;
+}
+
+.cc-card__link {
+	margin-top: auto;
+	margin-block-end: 0;
+
+}
+.cc-card__link a {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	/* Card link text: px→rem, no clamp (Figma mobile 18px, node I458:187;196:1764). */
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	text-decoration: none;
+}
+
+/* --- Impact (Together, we can answer the call) ----------------------------- */
+
+.cc-impact {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	/* Section padding 112/138px → mobile 25/28px (node 458:194 py-25 px-28). Saturates at 1280px. */
+	padding: clamp(1.5625rem, -1.1882rem + 10.2353vw, 7rem) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem); /* 112px 138px */
+	background-color: var(--wp--preset--color--tertiary-light);
+}
+
+.cc-impact__intro {
+	width: 534px;
+	flex-shrink: 0;
+}
+
+.cc-impact__heading-accent,
+.cc-impact__heading,
+.cc-impact__stats-heading,
+.cc-story__heading,
+.cc-join__heading {
+	/* Figma "H2 SemiBold" 43px 600 → rendered at 500 (600 not served). */
+	font-weight: 500;
+	/* 43px → mobile 34px (H3 SemiBold, nodes 458:197/223/233). Saturates at 1280px. */
+	font-size: clamp(2.125rem, 1.8404rem + 1.0588vw, 2.6875rem); /* 34px → 43px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-impact__heading-accent {
+	color: var(--wp--preset--color--accent);
+}
+
+.cc-impact__body {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+/* Figma 743:883 (mobile 772:2218): 24px between the heading block and the body
+   copy. Needs two classes — the block-gap reset above is `.cc-landing
+   .wp-block-group > *`, which outranks a lone `.cc-impact__body`. */
+.cc-impact__intro .cc-impact__body {
+	margin-top: 24px;
+}
+
+.cc-impact__stats {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cc-impact__stats-heading {
+	color: var(--wp--preset--color--accent);
+}
+
+.cc-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+	/* 622px = 2×303 columns + 16 gap. width (not max-width) keeps the grid's
+	   intrinsic contribution to the space-between flex row identical to the old
+	   fixed tracks; max-width lets it shrink in the upcoming mobile pass. */
+	width: 622px;
+	max-width: 100%;
+}
+
+.cc-stat {
+	display: flex;
+	flex-direction: column;
+	min-height: 102px;
+	padding: 20px;
+	border-radius: 16px;
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.cc-stat__number {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	/* 34px → mobile 22px (B1 Bold, node I458:210;196:2744). Saturates at 1280px. */
+	font-size: clamp(1.375rem, 0.9956rem + 1.4118vw, 2.125rem); /* 22px → 34px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.cc-stat__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	/* Stat label: px→rem, no clamp (Figma mobile 16px, node I458:210;196:2745). */
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary-dark);
+}
+
+/* --- Story (One call can change everything) -------------------------------- */
+
+.cc-story {
+	display: flex;
+	align-items: center;
+	/* 100px → mobile 40px (Story of Hope gap, node 458:218). Saturates at 1280px. */
+	gap: clamp(2.5rem, 0.6029rem + 7.0588vw, 6.25rem); /* 40px → 100px */
+	/* Section padding 112/138px → mobile 25/28px (node 458:218 pt-25 px-28). Saturates at 1280px. */
+	padding: clamp(1.5625rem, -1.1882rem + 10.2353vw, 7rem) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem); /* 112px 138px */
+	background-color: var(--wp--preset--color--grey);
+}
+
+.cc-story__media {
+	width: 100%;
+	max-width: 433px;
+	height: auto;
+	/* Element is a placeholder div (no img/object-fit yet): aspect-ratio preserves
+	   the fixed 433×594 box that height:auto would otherwise collapse. */
+	aspect-ratio: 433 / 594;
+	flex-shrink: 0;
+	border-radius: 16px;
+}
+
+.cc-story__content {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	flex: 1;
+}
+
+.cc-story__heading {
+	color: var(--wp--preset--color--accent);
+}
+
+.cc-story__body {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+/* --- Join us (Let's make an impact together) ------------------------------- */
+
+.cc-join {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	/* 60px → mobile 25px (Join Us gap, node 458:228). Saturates at 1280px. */
+	gap: clamp(1.5625rem, 0.4559rem + 4.1176vw, 3.75rem); /* 25px → 60px */
+	/* Section padding 112/138px → mobile 40/28px (node 458:228 py-40 px-28). Saturates at 1280px. */
+	padding: clamp(1.5625rem, -1.1882rem + 10.2353vw, 7rem) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem); /* 112px 138px */
+	background-color: var(--wp--preset--color--tertiary-light);
+}
+
+.cc-join__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+	width: 100%;
+}
+
+.cc-join__intro .cc-eyebrow--accent {
+	margin-bottom: -12px; /* Figma: 12px gap eyebrow→heading vs 24px between other rows. */
+}
+
+.cc-join__heading {
+	text-align: center;
+}
+
+.cc-join__cards {
+	display: flex;
+	/* 86px → mobile 40px (stacked card gap, node 458:236). Saturates at 1280px. */
+	gap: clamp(2.5rem, 1.0456rem + 5.4118vw, 5.375rem); /* 40px → 86px */
+	width: 100%;
+	max-width: 1078px; /* 3×302 cards + 2×86 gaps — desktop renders pixel-identical. */
+}
+
+.cc-join-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+	flex: 1 1 302px; /* Was width: 302px — resolves to exactly 302px in the 1078px-capped row. */
+	padding: 29px;
+	border-radius: 16px;
+	background-color: var(--wp--preset--color--grey-light);
+	border: 1px solid var(--wp--preset--color--tertiary-dark);
+	box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.cc-join-card__media {
+	width: 100%;
+	aspect-ratio: 482 / 386;
+	border-radius: 20px;
+}
+
+.cc-join-card__link {
+	align-self: flex-start;
+}
+
+.cc-join-card__link a {
+	/* Figma "H4 Medium": League Spartan 500 / 27px, primary. */
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	/* 27px → mobile 22px (B1 Medium, node I458:237;196:2886). Saturates at 1280px. */
+	font-size: clamp(1.375rem, 1.2169rem + 0.5882vw, 1.6875rem); /* 22px → 27px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary);
+	text-decoration: none;
+}
+
+/* --- Partner logos strip ---------------------------------------------------- */
+
+.cc-partners {
+	padding: 20px 32px;
+	background-color: var(--wp--preset--color--base);
+}
+
+.cc-partners__strip {
+	width: 100%;
+	aspect-ratio: 2560 / 184;
+}
+
+/* Footer */
+
+.cc-footer {
+	/* Desktop: py 40 / px 32, gap 24 to copyright (node 743:924). */
+	padding: 40px 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	align-items: stretch;
+}
+
+.cc-footer > *,
+.cc-footer__main > *,
+.cc-footer__brand > *,
+.cc-footer__nav > *,
+.cc-footer__connect > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+.wp-block-group.cc-footer__main {
+	/* Desktop: three equal columns so nav sits in the footer's center third
+	   (Figma 743:925 is ~467 / 454.5 / 454.5 — treated as equal 1fr tracks). */
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+	justify-items: stretch;
+	gap: 0;
+	width: 100%;
+}
+
+.cc-footer__social.is-content-justification-center {
+	justify-content: center;
+}
+
+.cc-footer__brand {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	justify-content: center;
+	min-width: 0;
+}
+
+/* Logo + divider + "You Are Not Alone" (desktop instance 743:927). */
+.cc-footer-logo {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	text-decoration: none;
+	color: var(--wp--preset--color--primary);
+}
+
+.cc-footer-logo__mark {
+	width: 50px;
+	height: 50px;
+	flex-shrink: 0;
+	border-radius: 50%;
+}
+
+.cc-footer-logo__text {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: 1.6875rem; /* 27px — Figma Crisis Center text */
+	line-height: 0.8;
+	color: var(--wp--preset--color--primary);
+	flex-shrink: 0;
+}
+
+.cc-footer-logo__divider {
+	display: block;
+	width: 0;
+	height: 50px;
+	/* Figma Line 2 stroke — brand blue separator (node I743:927;80:112). */
+	border-left: 3px solid var(--wp--preset--color--primary);
+	flex-shrink: 0;
+}
+
+.cc-footer-logo__tagline {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: 1.25rem; /* 20px — desktop tagline */
+	line-height: normal;
+	color: var(--wp--preset--color--primary);
+	white-space: nowrap;
+}
+
+.cc-footer__newsletter {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	margin: 0;
+}
+
+/* Centered nav column (desktop node 743:929) — each link centered on one axis. */
+/* Centered nav column (desktop node 743:929) — each link centered on one axis. */
+.cc-footer__nav {
+	min-width: 0;
+	align-self: stretch;
+	width: 100%;
+}
+
+.cc-footer__nav .wp-block-navigation,
+.cc-footer__nav .wp-block-navigation.is-horizontal {
+	flex-direction: column;
+}
+
+.cc-footer__nav .wp-block-navigation__container,
+.cc-footer__nav .wp-block-navigation.is-horizontal .wp-block-navigation__container {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: flex-start;
+	flex-wrap: nowrap !important;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	text-align: center;
+}
+
+.cc-footer__nav .wp-block-navigation-item {
+	width: 100%;
+	list-style: none;
+}
+
+.cc-footer__nav .wp-block-navigation-item__content {
+	display: block;
+	width: 100%;
+	padding: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: none;
+	text-align: center;
+}
+
+.cc-footer__nav .wp-block-navigation-item__content:hover,
+.cc-footer__nav .wp-block-navigation-item__content:focus {
+	color: var(--wp--preset--color--primary-dark);
+	text-decoration: underline;
+}
+
+/* Centered connect column (desktop node 743:935). */
+.wp-block-group.cc-footer__connect {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	align-self: stretch;
+	width: 100%;
+	text-align: center;
+}
+
+.cc-footer__connect > * {
+	margin: 0;
+	width: 100%;
+}
+
+.cc-footer__connect-title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	margin: 0;
+	text-align: center;
+}
+
+.cc-footer__social {
+	gap: 8px;
+}
+
+.cc-footer__social .wp-social-link {
+	margin: 0;
+}
+
+.cc-footer__social .wp-block-social-link-anchor {
+	padding: 0;
+}
+
+.cc-footer__social .wp-social-link svg {
+	width: 25px;
+	height: 25px;
+}
+
+.cc-footer__address {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	text-align: center;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.cc-footer__copyright {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 0.875rem; /* 14px */
+	line-height: 1.2;
+	text-align: center;
+	width: 100%;
+	margin: 0;
+}
+
+/* ==========================================================================
+   Template page (template.html) — Figma Template Page V1 (node 802:3750).
+   Reuses cc-landing component classes (cards, pills, carousel) via the dual
+   main.cc-landing.cc-template class. Section-specific rules below.
+   ========================================================================== */
+
+main.cc-template > *,
+main.cc-template > .wp-block-post-content > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.cc-template .wp-block-group > *,
+.cc-template h1,
+.cc-template h2,
+.cc-template h3,
+.cc-template p {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* Figma component frames use a 1px black border to mark section boundaries. */
+main.cc-template > section.cc-page-intro,
+main.cc-template > section.cc-split,
+main.cc-template > section.cc-services,
+main.cc-template > section.cc-type-specimen,
+main.cc-template > section.cc-search,
+main.cc-template > section.cc-slideshow,
+main.cc-template > section.cc-banner-image {
+	border: 1px solid #000;
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--base);
+}
+
+/* Emergency lines bar beneath the header. */
+.cc-emergency-lines {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	overflow-x: clip;
+	padding: 30px clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+	background-color: var(--wp--preset--color--secondary);
+}
+
+.cc-emergency-lines__pills {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	max-width: 100%;
+	gap: clamp(1rem, -2.5rem + 10vw, 6.25rem);
+}
+
+.cc-emergency-lines .cc-pill-line .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	background-color: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Figma Communication Icons phone (node 700:1285). */
+.cc-emergency-lines .cc-pill-line .wp-block-button__link::after {
+	content: "";
+	display: block;
+	flex-shrink: 0;
+	width: 18.75px;
+	height: 18.75px;
+	background: url("assets/images/icon-phone.svg") center / contain no-repeat;
+}
+
+/* Page intro blocks (centered and left-aligned). */
+.cc-page-intro {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+}
+
+.cc-page-intro__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	max-width: 1140px;
+	margin-inline: auto;
+}
+
+.cc-page-intro__inner > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+.cc-page-intro--center .cc-page-intro__inner {
+	align-items: center;
+	text-align: center;
+}
+
+.cc-page-intro--left .cc-page-intro__inner {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.cc-page-intro__title {
+	font-weight: 500;
+	font-size: clamp(2.125rem, 1.5243rem + 2.2353vw, 3.3125rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	width: 100%;
+}
+
+.cc-page-intro--center .cc-page-intro__title {
+	text-align: center;
+}
+
+.cc-page-intro--left .cc-page-intro__title {
+	text-align: left;
+}
+
+.cc-page-intro__desc {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	width: 100%;
+	max-width: 1140px;
+}
+
+.cc-page-intro--center .cc-page-intro__desc {
+	text-align: center;
+}
+
+.cc-page-intro--left .cc-page-intro__desc {
+	max-width: 930px;
+}
+
+/* Text + image split rows. */
+.cc-split {
+	display: flex;
+	align-items: center;
+	gap: 25px;
+	padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+}
+
+.cc-split--gap-50 {
+	gap: 50px;
+}
+
+.cc-split__text {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	flex: 1 1 0;
+	min-width: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 1.125rem;
+	line-height: 1.2;
+	color: var(--wp--preset--color--contrast);
+}
+
+.cc-split__media {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 365px;
+	border-radius: 16px;
+}
+
+/* Typography specimen (design reference section). */
+.cc-type-specimen {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+	padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+}
+
+.cc-type-specimen__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.125rem;
+	line-height: 1.2;
+}
+
+.cc-type-specimen__row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 50px;
+}
+
+.cc-type-specimen__display {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(2.6875rem, 2.0551rem + 2.3529vw, 3.9375rem);
+	line-height: 1.2;
+}
+
+.cc-type-specimen__display--accent { color: var(--wp--preset--color--accent); }
+.cc-type-specimen__display--primary { color: var(--wp--preset--color--primary); }
+.cc-type-specimen__display--secondary { color: var(--wp--preset--color--secondary); }
+
+.cc-type-specimen__h1 {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(2.125rem, 1.5243rem + 2.2353vw, 3.3125rem);
+	line-height: 1.2;
+}
+
+.cc-type-specimen__h1--semibold { font-weight: 500; }
+.cc-type-specimen__h1--medium { font-weight: 500; }
+.cc-type-specimen__h1--accent { color: var(--wp--preset--color--accent); }
+.cc-type-specimen__h1--primary { color: var(--wp--preset--color--primary); }
+.cc-type-specimen__h1--secondary { color: var(--wp--preset--color--secondary); }
+
+/* Template-page search section (section.cc-search). Scoped so it does not
+   fight the Resource Library form.cc-search (input + button inline row). */
+section.cc-search {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+}
+
+section.cc-search .cc-search__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.125rem;
+	line-height: 1.2;
+}
+
+section.cc-search .cc-search__form {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+	width: 100%;
+	max-width: 1071px;
+}
+section.cc-search .cc-search__field {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1;
+	min-width: 0;
+	height: 60px;
+	padding: 9px 30px;
+	border: 1px solid var(--wp--preset--color--grey-darker);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--grey-light);
+}
+
+section.cc-search .cc-search__icon {
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	background: url("assets/images/icon-search.svg") center / contain no-repeat;
+}
+
+section.cc-search .cc-search__input {
+	flex: 1;
+	min-width: 0;
+	border: none;
+	background: transparent;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	color: var(--wp--preset--color--contrast);
+}
+
+section.cc-search .cc-search__input::placeholder {
+	color: var(--wp--preset--color--grey-dark);
+}
+
+section.cc-search .cc-search__input:focus {
+	outline: none;
+}
+
+section.cc-search .cc-search__submit {
+	flex-shrink: 0;
+	height: 60px;
+	padding: 14px 43px;
+	border: none;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+section.cc-search .cc-search__submit:hover,
+section.cc-search .cc-search__submit:focus-visible {
+	background-color: var(--wp--preset--color--primary-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+/* Native Search block used by the editable Resource Search pattern. */
+section.cc-search .wp-block-search__inside-wrapper {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+	width: 100%;
+	max-width: 1071px;
+}
+
+section.cc-search .wp-block-search__input {
+	flex: 1;
+	min-width: 0;
+	height: 60px;
+	padding: 9px 30px 9px 70px;
+	border: 1px solid var(--wp--preset--color--grey-darker);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--grey-light);
+	background-image: url("assets/images/icon-search.svg");
+	background-position: 30px center;
+	background-repeat: no-repeat;
+	background-size: 30px 30px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	color: var(--wp--preset--color--contrast);
+}
+
+section.cc-search .wp-block-search__input::placeholder {
+	color: var(--wp--preset--color--grey-dark);
+}
+
+section.cc-search .wp-block-search__button {
+	flex-shrink: 0;
+	height: 60px;
+	padding: 14px 43px;
+	border: none;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+}
+
+/* Keep the Resources Hero Search block identical to the template-page search. */
+.cc-resources-hero .cc-search__form,
+.cc-resources-hero .cc-search__form .wp-block-search__inside-wrapper {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+	width: 100%;
+	max-width: 1071px;
+}
+
+.cc-resources-hero .cc-search__form .wp-block-search__input {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: none;
+	height: 60px;
+	padding: 9px 30px 9px 70px;
+	border: 1px solid var(--wp--preset--color--grey-darker);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--grey-light);
+	background-image: url("assets/images/icon-search.svg");
+	background-position: 30px center;
+	background-repeat: no-repeat;
+	background-size: 30px 30px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	color: var(--wp--preset--color--contrast);
+}
+
+.cc-resources-hero .cc-search__form .wp-block-search__button {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: 161px;
+	height: 60px;
+	padding: 14px 43px;
+	border: none;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+}
+
+/* Image slideshow — 4 slides always visible; data-slot rotates the spotlight. */
+.cc-slideshow {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+	background-color: var(--wp--preset--color--base);
+}
+
+.cc-slideshow__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.125rem;
+	line-height: 1.2;
+}
+
+.cc-slideshow__stage {
+	position: relative;
+	width: min(100%, 794px);
+	height: 215px;
+	margin-inline: auto;
+	overflow: visible;
+}
+
+.cc-slideshow__slide {
+	position: absolute;
+	margin: 0;
+	border-radius: 16px;
+	overflow: hidden;
+	transform: none;
+	transition:
+		left 0.85s cubic-bezier(0.45, 0.05, 0.25, 1),
+		top 0.85s cubic-bezier(0.45, 0.05, 0.25, 1),
+		width 0.85s cubic-bezier(0.45, 0.05, 0.25, 1),
+		height 0.85s cubic-bezier(0.45, 0.05, 0.25, 1),
+		opacity 0.85s ease,
+		box-shadow 0.85s ease;
+}
+
+.cc-slideshow__slide--accent {
+	background-color: var(--wp--preset--color--accent);
+}
+
+.cc-slideshow__slide--grey {
+	background-color: var(--wp--preset--color--grey);
+}
+
+.cc-slideshow__slide--secondary {
+	background-color: var(--wp--preset--color--secondary);
+}
+
+.cc-slideshow__slide--primary {
+	background-color: var(--wp--preset--color--primary);
+}
+
+/* Slot 0 — featured (Figma: 325×215, top 0, left ~235px). */
+.cc-slideshow__slide[data-slot="0"] {
+	left: 29.6%;
+	top: 0;
+	width: 40.9%;
+	height: 215px;
+	opacity: 1;
+	z-index: 3;
+	box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.cc-slideshow__slide img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.cc-slideshow__slide figure {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+/* Slot 1 — far left (Figma: 265×175, top 20px, left 0). */
+.cc-slideshow__slide[data-slot="1"] {
+	left: 0;
+	top: 20px;
+	width: 33.4%;
+	height: 175px;
+	opacity: 0.75;
+	z-index: 1;
+	box-shadow: none;
+}
+
+/* Slot 2 — back center (Figma: 265×175, centered horizontally). */
+.cc-slideshow__slide[data-slot="2"] {
+	left: 33.4%;
+	top: 20px;
+	width: 33.4%;
+	height: 175px;
+	opacity: 0.75;
+	z-index: 0;
+	box-shadow: none;
+}
+
+/* Slot 3 — far right (Figma: 264×175, top 20px, left ~530px). */
+.cc-slideshow__slide[data-slot="3"] {
+	left: 66.8%;
+	top: 20px;
+	width: 33.2%;
+	height: 175px;
+	opacity: 0.75;
+	z-index: 1;
+	box-shadow: none;
+}
+
+/* Full-width banner image block. */
+.cc-banner-image {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 30px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem);
+}
+
+.cc-banner-image__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+}
+
+.cc-banner-image__media {
+	width: min(100%, 1092px);
+	height: 180px;
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.cc-banner-image__media figure,
+.cc-banner-image__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.cc-banner-image__media img {
+	object-fit: cover;
+}
+
+/* Title bar with phone CTA. */
+.cc-title-bar {
+	padding: 30px clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+}
+
+.cc-title-bar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	flex-wrap: wrap;
+}
+
+.cc-title-bar__heading {
+	font-weight: 700;
+	font-size: clamp(2.6875rem, 2.0551rem + 2.3529vw, 3.9375rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-title-bar__phone .wp-block-button__link {
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--secondary-light);
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 2.125rem);
+	padding: 12px 30px;
+	border-radius: 9999px;
+	box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+}
+
+.cc-title-bar__rule {
+	margin-top: 10px;
+	border: none;
+	border-top: 3px solid var(--wp--preset--color--secondary);
+	opacity: 1;
+}
+
+/* Callout banner (988 lifeline). */
+.cc-callout-banner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 30px clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+	background-color: var(--wp--preset--color--grey);
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+	text-align: center;
+}
+
+.cc-callout-banner__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+}
+
+.cc-callout-banner__title {
+	font-weight: 700;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 2.125rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.cc-callout-banner__body {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--accent);
+	max-width: 952px;
+}
+
+.cc-callout-banner__number {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+}
+
+.cc-callout-banner__number a {
+	color: var(--wp--preset--color--primary-dark);
+	text-decoration: none;
+}
+
+/* About + FAQ row (Figma node 835:2575). */
+.cc-about-faq {
+	padding-inline: clamp(1.875rem, -1.7279rem + 12.9412vw, 9.375rem); /* 30px → 150px */
+}
+
+.cc-about-faq__inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	max-width: 1280px;
+	margin-inline: auto;
+}
+
+.cc-about {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+	flex: 0 1 605px;
+	padding-block: 50px;
+	text-align: center;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-about__title {
+	font-weight: 600;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 2.125rem); /* 27px → 34px */
+	line-height: 1.2;
+}
+
+.cc-about__text {
+	font-size: clamp(1.375rem, 1.1537rem + 0.8235vw, 1.6875rem); /* 22px → 27px */
+	line-height: 1.2;
+}
+
+.cc-about__text a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.cc-about__text a:hover,
+.cc-about__text a:focus-visible {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* FAQ accordion. */
+.cc-faq {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+	padding-block: 50px;
+	flex: 1 1 635px;
+	max-width: 635px;
+}
+
+.cc-about-faq .cc-faq {
+	margin-inline: 0;
+}
+
+.cc-faq__title {
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 2.125rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	text-align: center;
+}
+
+.cc-faq__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+}
+
+.cc-faq__item {
+	border: none;
+}
+
+.cc-faq__question,
+.cc-faq__item > summary {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 10px;
+	list-style: none;
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(1.6875rem, 1.4662rem + 0.8235vw, 1.6875rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-faq__question::-webkit-details-marker,
+.cc-faq__item > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cc-faq__item > summary::marker {
+	content: "";
+}
+
+.cc-faq__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--primary-light);
+	font-size: 2rem;
+	line-height: 1;
+	color: var(--wp--preset--color--primary);
+}
+
+/* Plus icon for Details-block FAQ items (no custom HTML needed). */
+.cc-faq__item > summary::before {
+	content: "+";
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--primary-light);
+	font-size: 2rem;
+	line-height: 1;
+	color: var(--wp--preset--color--primary);
+}
+
+.cc-faq__answer,
+.cc-faq__item > :not(summary) {
+	padding: 0 10px 10px 78px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.125rem;
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+/* Optional bottom image with transparent left fade (Figma node 948:1895). */
+.cc-bottom-image {
+	padding: 10px clamp(1.875rem, -1.7279rem + 12.9412vw, 8.625rem); /* 30px → 138px */
+	overflow: hidden;
+}
+
+.cc-bottom-image__frame {
+	position: relative;
+	width: 100%;
+	height: clamp(280px, 35vw, 502px);
+	overflow: hidden;
+}
+
+/* Prevent WordPress's default block-gap margin from pushing the fade
+   overlay down relative to the image on pages that don't reset nested
+   group spacing */
+.cc-bottom-image__frame > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+.cc-bottom-image__media {
+	position: relative;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	z-index: 1;
+}
+
+.cc-bottom-image__media img,
+.cc-bottom-image__media .wp-block-image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	margin: 0;
+}
+
+.cc-bottom-image__media img {
+	display: block;
+}
+
+.cc-bottom-image__fade {
+	position: absolute;
+	inset: 0;
+	width: min(473px, 38%);
+	height: 100%;
+	pointer-events: none;
+	z-index: 2;
+	background: linear-gradient(
+		-86.517deg,
+		rgba(241, 250, 255, 0) 7.08%,
+		rgba(74, 144, 196, 0.525) 94.88%
+	);
+}
+
+/* ==========================================================================
+   RESPONSIVE PASS (Pass 3) — max-width media queries layered on the
+   desktop-first base above. Desktop is untouched: every query is max-width and
+   the highest breakpoint (88em / 1408px) is below the 1440/1920 desktop targets.
+   Figma mobile source: node 458:160 / 772:2171 (430px frame).
+
+   Breakpoints are set where content breaks (measured), not by device name:
+   - 88em (1408px): header collapses to hamburger; fixed-width desktop
+     containers relax so nothing overflows down to the mobile stack.
+     Measured: nav links collide with CTA pills at 1384px; breakpoint set at
+     88em = 1408px, just above. Footer also leaves the 3-col row here.
+   - 48em (768px): full single-column mobile stack + compact header sizing
+     (karen-edits template / landing mobile polish).
+   ========================================================================== */
+
+@media (max-width: 88em) {
+
+	/* --- Header: force Navigation into hamburger/overlay (original main
+	   behavior). Core only shows the overlay toggle below 600px; reverse those
+	   rules up to 88em. Scoped under .cc-nav-bar with !important so they beat
+	   the desktop force-inline rules above (karen-edits). */
+	.cc-nav-bar .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+	}
+	.cc-nav-bar .wp-block-navigation__responsive-container:not(.is-menu-open):not(.hidden-by-default) {
+		display: none !important;
+	}
+
+	/* Figma mobile stack (node 458:266 / 772:2171): logo + hamburger row, then
+	   full-width CTA-pill row. CTAs stay visible and side-by-side. */
+	.cc-nav-bar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+	.cc-nav-brand {
+		width: 100%;
+		max-width: none;
+		flex: none;
+		align-items: center;
+		justify-content: space-between;
+	}
+	/* Child combinator: the open-menu <ul> also carries .wp-block-navigation and
+	   must NOT inherit margin-left:auto (that shoved the overlay links right). */
+	.cc-nav-brand > .wp-block-navigation {
+		flex: 0 0 auto;
+		margin-left: auto; /* hamburger button on the right of the logo row */
+	}
+	.header-cta {
+		width: 100%;
+		flex: none;
+		flex-wrap: nowrap;
+		justify-content: center; /* cluster; never space-between */
+		margin-left: 0;
+		gap: 0.75rem; /* 12px — fixed through mid + mobile */
+	}
+	.header-cta .wp-block-button__link {
+		font-size: 1.125rem; /* 18px — Figma mobile CTA */
+		white-space: nowrap;
+	}
+	.header-cta-donate .wp-block-button__link::after,
+	.header-cta-volunteer .wp-block-button__link::after {
+		display: none;
+	}
+
+	/* Open hamburger overlay: left-align links + roomy padding. */
+	.cc-nav-bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+		/* Core pins this absolute top/right 0; inset so it matches the menu padding. */
+		top: 1.25rem;
+		right: 1.25rem;
+		padding: 0.5rem;
+	}
+	.cc-nav-bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+		align-items: flex-start;
+		padding: 5rem 2rem 2.5rem; /* top clears the close (X); sides/bottom breathe */
+	}
+	.cc-nav-bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+		align-items: flex-start;
+		width: 100%;
+		margin-left: 0;
+		margin-inline: 0;
+		gap: 0.5rem;
+	}
+	.cc-nav-bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+		align-items: flex-start;
+		width: 100%;
+	}
+	.cc-nav-bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+		display: flex;
+		justify-content: flex-start;
+		text-align: left;
+		width: 100%;
+		padding: 0.75rem 0.5rem;
+	}
+
+	/* --- Body: relax the fixed-width desktop containers so the multi-column
+	   sections shrink instead of overflowing between 768px and 1408px.
+	   Elements that drove this: hero__info (835px), impact__intro (534px) beside
+	   stats (622px), and the services track (958px). --- */
+	.cc-hero__info { width: 100%; max-width: 835px; flex: 0 1 835px; min-width: 0; }
+	/* impact__intro was the only item here able to shrink — stats is floored by
+	   the grid's 622px — so it absorbed the whole deficit (56px at 840px wide).
+	   Floor it at a readable measure instead; wrap is what turns that floor into
+	   a second line rather than an overflow. Wraps at 1312px. */
+	.cc-impact { flex-wrap: wrap; }
+	.cc-impact__intro { width: auto; max-width: 534px; flex: 1 1 26rem; min-width: 26rem; }
+	.cc-services__track { width: auto; max-width: 958px; flex: 1 1 0; min-width: 0; }
+
+	/* --- Footer: leave the 3-col desktop row before the nowrap tagline collides
+	   with the center links. Brand goes full-width; nav|connect sit side-by-side
+	   (same structure as mobile node 772:2265, sized for mid widths). */
+	.wp-block-group.cc-footer__main {
+		grid-template-columns: 1fr 1fr;
+		gap: 25px;
+		justify-items: stretch;
+	}
+	.cc-footer__brand {
+		grid-column: 1 / -1;
+	}
+	.cc-footer-logo {
+		width: 100%;
+	}
+	.cc-footer__nav {
+		justify-self: start;
+	}
+	.cc-footer__nav .wp-block-navigation__container,
+	.cc-footer__nav .wp-block-navigation.is-horizontal .wp-block-navigation__container {
+		align-items: flex-start !important;
+		text-align: left;
+	}
+	.cc-footer__nav .wp-block-navigation-item,
+	.cc-footer__nav .wp-block-navigation-item__content {
+		text-align: left;
+		width: auto;
+	}
+	.wp-block-group.cc-footer__connect {
+		align-items: flex-start;
+		justify-self: end;
+		text-align: left;
+	}
+	.cc-footer__connect > * {
+		width: auto;
+	}
+	.cc-footer__connect-title,
+	.cc-footer__address,
+	.cc-footer__connect-title.has-text-align-center,
+	.cc-footer__address.has-text-align-center {
+		text-align: left;
+	}
+	.cc-footer__social,
+	.cc-footer__social.is-content-justification-center {
+		justify-content: flex-start;
+	}
+	.cc-footer__address {
+		white-space: normal;
+	}
+}
+
+@media (max-width: 48em) {
+
+	/* ---- Mobile header sizing (Figma node 772:2171 / 888:2414).
+	   Hamburger collapse already active from 88em; tighten type here.
+	   CTA gap stays the 12px set at 88em (no space-between). --- */
+	.header-cta .wp-block-button {
+		flex: 0 0 auto;
+		margin: 0;
+	}
+
+	/* ---- Hero: single column, info above image (Figma nodes 458:162 / 458:172). */
+	.cc-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 30px;
+		min-height: auto;
+		padding-left: 0;
+	}
+	.cc-hero__info { width: auto; max-width: none; flex: none; gap: 30px; padding: 25px 28px 0; }
+	.cc-help-card { align-self: stretch; }
+	.cc-hero__media { width: 100%; max-width: none; flex: none; align-self: stretch; aspect-ratio: 430 / 247; }
+
+	/* ---- CTA bar: stacked, centered (Figma node 772:2198, 3 pills stacked).
+	   Figma pads the block 25px top and bottom; the shared --spacing--20 token
+	   bottoms out at 16px this far down, so the mobile value is set here. */
+	.cc-cta-bar { padding-top: 32px; padding-bottom: 32px; }
+	.cc-cta-bar__buttons { flex-direction: column; align-items: center; gap: 15px; }
+
+	/* ---- Services carousel: arrow | track | arrow on one row, 10px gaps, one
+	   card filling the track, native swipe (Figma node 772:2207).
+	   The card is sized off the track rather than kept at its 286px desktop
+	   width: a fixed-width card inside a full-width track leaves all the slack
+	   on one side, which is what pushed the card off-centre from the arrows.
+	   Row must be full-width: .cc-services uses align-items:center, which would
+	   otherwise shrink-to-fit the row and let the track expand to the cards'
+	   full content width (horizontal overflow). */
+	.cc-services__row { gap: 10px; width: 100%; }
+	.cc-services__track {
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+		padding: 10px 0; /* Figma track pads the cards vertically only */
+		scroll-snap-type: x mandatory;
+	}
+	.cc-card { flex: 0 0 100%; width: 100%; scroll-snap-align: start; }
+	.cc-scroll-btn {
+		position: relative;
+		width: 44px;  /* Figma shows 32px; raised to the 44px touch minimum */
+		height: 44px;
+		font-size: 22px;
+	}
+
+	/* ---- Impact: single column; stats grid stays 2-col (Figma node 772:2217:
+	   intro above stats, tiles 2-up). Both the 26rem floor and the 26rem basis
+	   set at 88em have to be cleared here: min-width would otherwise overflow
+	   below ~440px, and flex-basis is main-axis, so once this container is
+	   column it reads as a 416px height. Figma's intro (772:2218) is 290px,
+	   content-driven, with no height floor. */
+	.cc-impact { flex-direction: column; align-items: stretch; gap: 40px; }
+	.cc-impact__intro { width: auto; max-width: none; min-width: 0; flex: 0 1 auto; }
+	.cc-stats-grid { width: 100%; gap: 10px; }
+	/* Mobile centres the intro copy and the stats title (772:2220–2223 and
+	   772:2231 are all text-center); desktop 743:883 is left-aligned. The stat
+	   tiles keep their left-aligned number/label (772:2233 items-start). */
+	.cc-impact__heading-accent,
+	.cc-impact__heading,
+	.cc-impact__body,
+	.cc-impact__stats-heading { text-align: center; }
+
+	/* ---- Story: single column with TEXT above IMAGE. The DOM is media-first,
+	   so CSS order flips it to match Figma (node 458:219 text before 458:227 image). */
+	.cc-story { flex-direction: column; align-items: stretch; }
+	.cc-story__content { order: 0; }
+	.cc-story__media { order: 1; width: 100%; max-width: none; aspect-ratio: 374 / 466; }
+
+	/* ---- Join: single-column, full-width cards (Figma node 458:236). */
+	.cc-join__cards { flex-direction: column; align-items: stretch; max-width: none; }
+	.cc-join-card { flex: none; width: 100%; }
+
+	/* ---- Touch targets >=44px. These selectors carry no explicit width, so the
+	   added padding/min-height grows the tap area without content-box side effects. */
+	.cc-pill-line .wp-block-button__link { display: inline-flex; align-items: center; min-height: 44px; }
+	.cc-card__link a { display: inline-flex; align-items: center; min-height: 44px; }
+	.cc-join-card__link a { display: inline-flex; align-items: center; min-height: 44px; }
+	.quick-exit .wp-block-button__link { display: inline-flex; align-items: center; min-height: 44px; }
+	.header-cta .wp-block-button__link { min-height: 44px; display: inline-flex; align-items: center; }
+
+	/* ---- Mobile header (Figma Template Page node 888:2410–888:2414). ---- */
+	header .has-primary-dark-background-color {
+		padding-top: 8px !important;
+		padding-bottom: 8px !important;
+	}
+	.quick-exit .wp-block-button__link {
+		font-size: 0.875rem; /* 14px — node 888:2413 */
+	}
+	.cc-nav-bar {
+		padding: 20px 25px !important; /* node 888:2414 */
+	}
+	.cc-header-logo__mark {
+		width: 40px;
+		height: 40px;
+	}
+	.cc-header-logo__text {
+		font-size: 1.125rem; /* 18px — matches mobile footer logo */
+	}
+	.wp-block-navigation__responsive-container-open:not(.always-shown) {
+		width: 48px;
+		height: 48px;
+		min-width: 48px;
+		min-height: 48px;
+	}
+	.header-cta .wp-block-button__link {
+		font-size: 0.875rem; /* 14px — nodes 888:2419–888:2421 */
+		padding: 8px 20px;
+		min-height: 33px;
+	}
+	.header-cta .wp-block-button__link.wp-element-button {
+		justify-content: center;
+	}
+
+	/* ---- Mobile body typography pulled from Figma node 458:160 / 888:2409. ---- */
+	.cc-eyebrow { font-size: 0.875rem; } /* 14px — nodes 458:181 / 458:231 */
+	.cc-impact__body,
+	.cc-story__body { font-size: 0.875rem; } /* 14px — nodes 458:200 / 458:226 */
+	.cc-attribution { font-size: 0.875rem; } /* 14px — nodes 458:225 / 458:235 */
+	.cc-stat__label { font-size: 1rem; } /* 16px — node I458:210;196:2745 */
+	.cc-card__text { font-size: 0.875rem; } /* 14px — node I458:187;196:1761 */
+
+	/* ---- Footer mobile sizes (layout already reflows at 88em; node 772:2265). */
+	.cc-footer {
+		padding: 40px 24px;
+		gap: 25px;
+	}
+	.cc-footer-logo {
+		gap: 10px;
+	}
+	.cc-footer-logo__mark {
+		width: 30px;
+		height: 30px;
+	}
+	.cc-footer-logo__text {
+		font-size: 1.125rem; /* 18px */
+		line-height: 0.85;
+	}
+	.cc-footer-logo__divider {
+		height: 32px;
+		border-left-width: 2px;
+	}
+	.cc-footer-logo__tagline {
+		font-size: 1.125rem; /* 18px */
+		line-height: 1.2;
+	}
+	.cc-footer__newsletter {
+		font-size: 0.875rem; /* 14px */
+		width: 100%;
+	}
+	.cc-footer__nav .wp-block-navigation-item__content {
+		font-size: 0.875rem; /* 14px */
+	}
+	.wp-block-group.cc-footer__connect {
+		max-width: 155px;
+	}
+	.cc-footer__connect-title,
+	.cc-footer__address {
+		font-size: 0.875rem; /* 14px */
+	}
+
+	/* ---- Template page mobile stack (Figma Template Page V1). ---- */
+	main.cc-template {
+		overflow-x: hidden;
+	}
+	.cc-emergency-lines {
+		padding: 30px 25px; /* node 888:2422 */
+	}
+	.cc-emergency-lines__pills {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+	.cc-emergency-lines .cc-pill-line .wp-block-button__link {
+		font-size: 0.875rem; /* 14px */
+		padding: 8px 20px;
+		justify-content: center;
+		width: 100%;
+	}
+	.cc-page-intro,
+	.cc-split,
+	.cc-type-specimen,
+	section.cc-search,
+	.cc-slideshow,
+	.cc-banner-image,
+	.cc-title-bar,
+	.cc-callout-banner,
+	.cc-about-faq,
+	.cc-bottom-image {
+		padding-top: 25px;
+		padding-bottom: 25px;
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+	.cc-about-faq__inner {
+		flex-direction: column;
+	}
+	.cc-about,
+	.cc-about-faq .cc-faq {
+		flex: none;
+		width: 100%;
+		max-width: none;
+		padding-block: 25px;
+	}
+	.cc-bottom-image {
+		padding-block: 10px;
+	}
+	.cc-bottom-image__fade {
+		width: 100%;
+		height: 100%;
+		top: 0;
+		bottom: 0;
+		background: linear-gradient(
+			-86.517deg,
+			rgba(241, 250, 255, 0) 7.08%,
+			rgba(74, 144, 196, 0.525) 94.88%
+		);
+	}
+	.cc-page-intro__desc {
+		font-size: 1.375rem; /* 22px — matches B1 on mobile */
+	}
+	.cc-split { flex-direction: column; align-items: stretch; gap: 20px; }
+	.cc-split__text { font-size: 0.875rem; } /* 14px */
+	.cc-split--media-first .cc-split__media { order: 0; }
+	.cc-split--media-first .cc-split__text { order: 1; }
+	.cc-split__media { height: auto; aspect-ratio: 557 / 365; }
+	.cc-type-specimen__display,
+	.cc-type-specimen__h1 { font-size: 1.375rem; }
+	section.cc-search .cc-search__form,
+	section.cc-search .wp-block-search__inside-wrapper {
+		flex-direction: column;
+		align-items: center;
+	}
+	section.cc-search .cc-search__submit,
+	section.cc-search .wp-block-search__button {
+		width: min(215px, 100%);
+		align-self: center;
+		font-size: 1.375rem;
+	}
+	.cc-title-bar__inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+	.cc-title-bar__heading { font-size: clamp(2.125rem, 1.5243rem + 2.2353vw, 2.6875rem); }
+	.cc-callout-banner__body,
+	.cc-callout-banner__title,
+	.cc-callout-banner__number { font-size: 1.375rem; }
+	.cc-about__text { font-size: 1.375rem; }
+	.cc-faq__question { font-size: 1.375rem; }
+	.cc-faq__answer { font-size: 0.875rem; }
+	.cc-type-specimen__row { gap: 16px; }
+	.cc-slideshow__stage { height: 180px; }
+	.cc-slideshow__slide[data-slot="0"] { height: 180px; }
+	.cc-slideshow__slide[data-slot="1"],
+	.cc-slideshow__slide[data-slot="2"],
+	.cc-slideshow__slide[data-slot="3"] { top: 16px; height: 148px; }
+}
+
+/* Narrow devices (≤430px) — shrink header CTAs.
+   Larger mobile sizes keep the 48em Figma values (14px / 8×20 padding). */
+@media (max-width: 26.875em) {
+	.cc-nav-bar {
+		padding-left: clamp(0.75rem, 4vw, 1.5625rem) !important; /* 12px → 25px */
+		padding-right: clamp(0.75rem, 4vw, 1.5625rem) !important;
+	}
+	.header-cta {
+		gap: clamp(0.375rem, 1.8vw, 0.75rem); /* 6px → 12px */
+		min-width: 0;
+	}
+	.header-cta .wp-block-button {
+		flex: 0 1 auto; /* may shrink; never grow to fill the row */
+		min-width: 0;
+	}
+	.header-cta .wp-block-button__link {
+		font-size: clamp(0.6875rem, 1.8vw + 0.4rem, 0.875rem); /* ~13px at 390 */
+		padding: 6px clamp(0.5rem, 2.5vw + 0.25rem, 1.25rem);
+		min-height: 30px;
+		box-sizing: border-box;
+	}
+}
+
+/* ==========================================================================
+   RESOURCE LIBRARY page (templates/page-resources.html + resource-category.html).
+   Reconciled against Figma Dev Mode — file MaCQ4JZIpY9iJyBKVsJFZD, frames
+   "Resource Library V4 (1440px)": browse-all (node 700:1271) and category
+   (node 713:1635). Values below are MEASURED from Dev Mode, not screenshots.
+
+   Type: everything on this page is League Spartan (the heading family). The
+   design uses SemiBold (600) heavily (H1/H3/H4 Semibold), so the 600 woff2 was
+   added to the theme (assets/fonts/league-spartan-v15-latin-600.woff2, wired in
+   theme.json). SemiBold = 600, Medium = 500, Regular = 400. All line-heights 1.2.
+
+   Insets: the content sections (topics / browse / category) use a 50px gutter —
+   much wider than the landing page's 138px inset — so the grids run ~1340px wide
+   at a 1440px frame. Inner content is capped at 1440px and centered. The hero
+   keeps its own wider rhythm (Figma py 75 / px 150). Values with no matching
+   theme.json token are hardcoded and cited.
+   ========================================================================== */
+
+/* Screen-reader-only utility (search/filter labels). Block themes don't always
+   ship core's .screen-reader-text, so it's defined here. Keep the box 1×1 so
+   width:100% / nowrap text cannot inflate document scrollWidth. */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Kill WordPress block-gap margins on the resource page; spacing is handled
+   with flex/grid gap and explicit margins (matches the cc-landing approach). */
+main.cc-resources > *,
+main.cc-resources > .wp-block-post-content > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}
+
+.cc-resources .wp-block-group > *,
+.cc-resources h1,
+.cc-resources h2,
+.cc-resources h3,
+.cc-resources p {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* --- Crisis line bar (navy utility strip under the header) ---------------- */
+
+.cc-crisis-bar {
+	padding: 30px clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+	/* background: secondary (#1a3e6e) via has-secondary-background-color */
+}
+
+.cc-crisis-bar__pills {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: clamp(1rem, 2vw, 3rem);
+	margin: 0;
+}
+
+.cc-crisis-bar__pills .wp-block-button {
+	margin: 0;
+}
+
+.cc-crisis-pill .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 12px 20px;
+	border-radius: 9999px;
+	/* Figma "Pills" (node 700:1285): secondary-light fill, secondary-darker text. */
+	background-color: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: var(--wp--preset--font-size--large); /* 22px (B1 Medium) */
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.cc-crisis-pill .wp-block-button__link::after {
+	display: inline-block;
+	width: 19px;
+	height: 19px;
+	flex-shrink: 0;
+	content: "";
+	background: url("assets/images/icon-phone.svg") center / contain no-repeat;
+}
+
+/* --- Hero + search -------------------------------------------------------- */
+
+.cc-resources-hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 50px; /* Figma (node 700:1288): 50px between the header group and search group */
+	/* Figma py 75 / px 150. Vertical → 40px mobile; horizontal clamps down so the
+	   1071px search group never gets clipped on narrower desktops. */
+	padding: clamp(2.5rem, 1.4rem + 3.9vw, 4.6875rem) clamp(1.75rem, -2rem + 13.9vw, 9.375rem);
+	background-color: var(--wp--preset--color--grey); /* beige #f7f4ed (Grey/Normal) */
+}
+
+.cc-resources-hero__header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px; /* Figma: 10px title → subtitle */
+	text-align: center;
+}
+
+.cc-resources-hero__title {
+	font-weight: 600; /* H1 SemiBold */
+	/* 53px → mobile 34px (node 700:1290). Saturates at 1440px. */
+	font-size: clamp(2.125rem, 1.39rem + 2.72vw, 3.3125rem); /* 34px → 53px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-resources-hero__subtitle {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* H4 Regular */
+	/* 27px → mobile 22px (node 700:1291). */
+	font-size: clamp(1.375rem, 1.217rem + 0.588vw, 1.6875rem); /* 22px → 27px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-search-group {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px; /* Figma: 20px search bar → examples */
+	width: 100%;
+	max-width: 1071px; /* 900 input + 10 gap + 161 button */
+}
+
+.cc-resources-hero__examples {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* B1 Regular */
+	font-size: var(--wp--preset--font-size--large); /* 22px (node 771:1482) */
+	line-height: 1.2;
+	color: var(--wp--preset--color--grey-darker); /* #565553 */
+	text-align: center;
+}
+
+/* Search bar = two separate pills (input + button) with a 10px gap, per Figma
+   node 771:1475 — NOT a submit nested inside the input border. */
+.cc-resources-hero .cc-search {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 0;
+}
+
+.cc-resources-hero .cc-search__field {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 900px;
+	box-sizing: border-box;
+	height: 60px; /* Figma Search Bar (771:1475) */
+	max-height: 60px;
+	padding: 0 30px; /* vertical centering via flex; avoid padding stacking past 60px */
+	background-color: var(--wp--preset--color--grey-light); /* #fefefd */
+	border: 1px solid var(--wp--preset--color--grey-darker); /* #565553 */
+	border-radius: 9999px;
+}
+
+.cc-resources-hero .cc-search__icon {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	color: var(--wp--preset--color--grey-darker);
+	background: url("assets/images/icon-search.svg") center / contain no-repeat;
+}
+
+.cc-resources-hero .cc-search__icon svg {
+	display: block;
+	width: 30px;
+	height: 30px;
+}
+
+.cc-resources-hero .cc-search__input {
+	flex: 1;
+	min-width: 0;
+	height: auto;
+	padding: 0;
+	border: none;
+	background: transparent;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large); /* 22px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--contrast);
+}
+
+.cc-resources-hero .wp-block-search__input {
+	background-image: url("assets/images/icon-search.svg");
+	background-position: 30px center;
+	background-repeat: no-repeat;
+	background-size: 30px 30px;
+	padding-left: 70px;
+}
+
+.cc-resources-hero .cc-search__input:focus {
+	outline: none;
+}
+
+.cc-resources-hero .cc-search__input::placeholder {
+	color: var(--wp--preset--color--grey-dark); /* #b9b7b2 (Grey/Dark) */
+}
+
+.cc-resources-hero .cc-search__submit {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: 161px;
+	height: 60px; /* match field; Figma Frame 38 */
+	max-height: 60px;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	border-radius: 9999px;
+	padding: 0 43px;
+	background-color: var(--wp--preset--color--secondary); /* #1a3e6e */
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500; /* H4 Medium */
+	font-size: 1.6875rem; /* 27px (node 771:1481) */
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+.cc-resources-hero .cc-search__submit:hover,
+.cc-resources-hero .cc-search__submit:focus-visible {
+	background-color: var(--wp--preset--color--primary-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+/* --- Shared section shell for the topic / browse / category sections ------ */
+
+.cc-topics,
+.cc-browse,
+.cc-category {
+	/* Stack the section's rows with an explicit gap. The page-wide margin reset
+	   (main.cc-resources …) zeroes child margins to tame WordPress block-gap, so
+	   vertical rhythm is driven by flex `gap` here rather than child margins. */
+	display: flex;
+	flex-direction: column;
+	gap: 40px; /* Figma: ~40px between title, filters, grid and pagination */
+	/* Figma content sections inset 50px on all sides (nodes 700:1761 / 700:1301 /
+	   713:1711). Vertical → 40px mobile; horizontal 50px → 20px mobile. */
+	padding: clamp(2.5rem, 2.1rem + 1.8vw, 3.125rem) clamp(1.25rem, 0.4rem + 3.75vw, 3.125rem);
+}
+
+.cc-topics > :not(.screen-reader-text),
+.cc-browse > :not(.screen-reader-text),
+.cc-category > :not(.screen-reader-text) {
+	width: 100%;
+	max-width: 1440px; /* content runs full-width at the 1440/1536 frames */
+	margin-inline: auto;
+}
+
+.cc-topics {
+	background-color: var(--wp--preset--color--tertiary-light); /* light blue */
+}
+
+.cc-browse,
+.cc-category {
+	background-color: var(--wp--preset--color--base);
+}
+
+.cc-topics__title,
+.cc-browse__title {
+	font-weight: 600; /* H3 SemiBold */
+	/* 34px → mobile 28px (nodes 700:1763 / 730:2695). */
+	font-size: clamp(1.75rem, 1.51rem + 0.83vw, 2.125rem); /* 28px → 34px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+	/* Spacing to the next row comes from the section's flex gap. */
+}
+
+/* --- Browse by Topic cards ------------------------------------------------ */
+
+/* Carousel wrapper. On desktop the wrapper + viewport are display:contents, so
+   the grid lays out as the wrapped 4+3 grid below and the arrows stay hidden.
+   The mobile media query turns this into a single-card scroll-snap carousel
+   flanked by the nav buttons (Figma node 771:1746). */
+.cc-topics__carousel,
+.cc-topics__viewport {
+	display: contents;
+}
+
+.cc-topics__nav {
+	display: none;
+}
+
+/* Figma (node 700:1761): cards wrap and centre; row gap slightly looser than
+   the 10px frame gap so rows breathe; 25px between columns. */
+.cc-topics__grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px 25px;
+	max-width: 1440px;
+	margin-inline: auto;
+}
+
+.cc-topic {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+	flex: 0 1 315px;
+	max-width: 315px;
+	min-width: 0;
+	/* Figma cards are ~228–254; size to content instead of forcing 254. */
+	min-height: 0;
+	padding: 24px 20px;
+	text-align: center;
+	text-decoration: none;
+	border-radius: 16px;
+	background-color: var(--wp--preset--color--grey-light); /* #fefefd */
+	/* Soft drop shadow only — avoid 1px spread, which reads as a gray ring on
+	   rounded corners against the light-blue section. */
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-topic:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+}
+
+.cc-topic__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	line-height: 0;
+}
+
+.cc-topic__icon img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.cc-topic__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600; /* H4 SemiBold */
+	font-size: 1.6875rem; /* 27px (node I700:1769;516:746) */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-topic__desc {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* B1 Regular */
+	font-size: var(--wp--preset--font-size--large); /* 22px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+/* --- Filter row (shared) -------------------------------------------------- */
+
+/* Figma (node 700:1576): "Filter By" + 3 pills, 30px gap throughout. */
+.cc-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 30px;
+	/* Spacing to the card grid comes from the section's flex gap. */
+}
+
+.cc-filters__label {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* B2 Regular */
+	font-size: 1.125rem; /* 18px */
+	color: var(--wp--preset--color--secondary-darker); /* #091627 */
+}
+
+.cc-filter {
+	position: relative;
+	display: inline-flex;
+}
+
+.cc-filter__trigger {
+	appearance: none;
+	min-width: 200px;
+	padding: 5px 44px 5px 15px;
+	border: none;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--secondary-light);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 1.125rem;
+	color: var(--wp--preset--color--grey-darker);
+	text-align: left;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23565553' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 15px center;
+}
+
+.cc-filter__panel {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	z-index: 20;
+	min-width: 220px;
+	max-height: 240px;
+	overflow-y: auto;
+	padding: 10px;
+	border-radius: 12px;
+	background-color: var(--wp--preset--color--grey-light);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.cc-filter__options {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cc-filter__option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 4px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1rem;
+	color: var(--wp--preset--color--secondary-darker);
+	cursor: pointer;
+}
+
+.cc-filter__empty {
+	margin: 0;
+	padding: 4px;
+	font-size: 0.875rem;
+	color: var(--wp--preset--color--grey-darker);
+}
+
+.cc-active-filters-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.cc-active-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.cc-active-filters__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px solid var(--wp--preset--color--tertiary-dark);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--tertiary-light);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 0.875rem;
+	color: var(--wp--preset--color--secondary-darker);
+	cursor: pointer;
+}
+
+.cc-active-filters__clear {
+	align-self: flex-start;
+	border: none;
+	background: none;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1rem;
+	color: var(--wp--preset--color--primary-dark);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.cc-resource-empty {
+	padding: 2rem 1rem;
+	text-align: center;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.125rem;
+	color: var(--wp--preset--color--grey-darker);
+}
+
+/* --- Resource card grid (shared) ------------------------------------------ */
+
+/* Figma (node 700:1312): 4 columns, 40px column gap / 30px row gap. */
+.cc-resource-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	column-gap: 40px;
+	row-gap: 30px;
+	overflow-anchor: none;
+}
+
+/* Figma "Resource Card" collapsed */
+.cc-resource-card {
+	--cc-card-motion: 280ms ease;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	min-height: 166px;
+	padding: 30px 20px 10px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	background-color: var(--wp--preset--color--grey-light);
+	box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.25);
+	overflow: hidden;
+	transition:
+		gap var(--cc-card-motion),
+		padding var(--cc-card-motion),
+		min-height var(--cc-card-motion);
+}
+
+.cc-resource-card[hidden] {
+	display: none !important;
+}
+
+.cc-resource-card__close {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	line-height: 0;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: scale(0.85);
+	transition:
+		opacity 200ms ease,
+		transform 200ms ease,
+		visibility 200ms ease,
+		width var(--cc-card-motion),
+		height var(--cc-card-motion),
+		top var(--cc-card-motion),
+		right var(--cc-card-motion);
+}
+
+.cc-resource-card__close img {
+	display: block;
+	width: 32px;
+	height: 32px;
+	transition: width var(--cc-card-motion), height var(--cc-card-motion);
+}
+
+.cc-resource-card__type {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 0.875rem; /* 14px */
+	line-height: 1.2;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--contrast);
+	order: 1;
+}
+
+.cc-resource-card__header {
+	display: flex;
+	flex-direction: column;
+	gap: 4px; /* slight space between type and name */
+	order: 1;
+	width: 100%;
+	transition: gap var(--cc-card-motion), padding-right var(--cc-card-motion);
+}
+
+.cc-resource-card__name {
+	margin: 0;
+	font-size: 1.375rem; /* 22px */
+	line-height: 1.2;
+	order: 2;
+}
+
+.cc-resource-card__toggle {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: inherit;
+	line-height: inherit;
+	color: var(--wp--preset--color--contrast);
+	text-align: left;
+	cursor: pointer;
+	transition: color 200ms ease, font-weight 200ms ease;
+}
+
+.cc-resource-card__toggle:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+.cc-resource-card__desc {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 0.875rem; /* 14px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--contrast);
+	order: 3;
+	/* Collapsed: one line only (Figma “maximum 1 line”). */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	line-clamp: 1;
+	overflow: hidden;
+	transition: font-size var(--cc-card-motion);
+}
+
+.cc-resource-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	order: 4;
+	max-width: 100%;
+	overflow: hidden;
+	transition: gap var(--cc-card-motion);
+}
+
+.cc-resource-card__tags li {
+	padding: 3px 10px;
+	border-radius: 100px;
+	background-color: var(--wp--preset--color--tertiary); /* #DDF3FE */
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400;
+	font-size: 0.625rem; /* 10px */
+	line-height: normal;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--contrast);
+	border: 1px solid transparent;
+	transition:
+		padding var(--cc-card-motion),
+		font-size var(--cc-card-motion),
+		border-color var(--cc-card-motion),
+		border-radius var(--cc-card-motion),
+		color var(--cc-card-motion);
+}
+
+.cc-resource-card__detail {
+	display: grid;
+	grid-template-rows: 0fr;
+	width: 100%;
+	order: 5;
+	opacity: 0;
+	transition:
+		grid-template-rows var(--cc-card-motion),
+		opacity 220ms ease;
+}
+
+.cc-resource-card__detail-inner {
+	overflow: hidden;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cc-resource-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.cc-resource-card__action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 20px;
+	border: 1px solid var(--wp--preset--color--grey-light);
+	border-radius: 1000px;
+	background-color: var(--wp--preset--color--secondary);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--grey-light);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.cc-resource-card__action:hover,
+.cc-resource-card__action:focus-visible {
+	filter: brightness(1.08);
+}
+
+/* Expanded — Resource Detail Card (node 883:1900). */
+.cc-resource-card.is-expanded {
+	gap: 20px;
+	padding: 30px;
+	min-height: 0;
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__header {
+	gap: 6px;
+	padding-right: 36px;
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__close {
+	top: 18px;
+	right: 18px;
+	width: 24px;
+	height: 24px;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: scale(1);
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__close img {
+	width: 24px;
+	height: 24px;
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__name {
+	font-size: 1.375rem; /* 22px — same as collapsed; less dominant when open */
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__toggle {
+	font-weight: 600;
+	color: var(--wp--preset--color--accent); /* #DF6164 */
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__tags {
+	order: 3;
+	gap: 10px;
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__tags li {
+	padding: 8px 20px;
+	border-color: var(--wp--preset--color--grey-light);
+	border-radius: 1000px;
+	font-size: 0.875rem; /* 14px */
+	text-transform: none;
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__desc {
+	order: 4;
+	display: block;
+	-webkit-line-clamp: unset;
+	line-clamp: unset;
+	overflow: visible;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.2;
+}
+
+.cc-resource-card.is-expanded .cc-resource-card__detail {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-resource-card,
+	.cc-resource-card__close,
+	.cc-resource-card__close img,
+	.cc-resource-card__header,
+	.cc-resource-card__toggle,
+	.cc-resource-card__desc,
+	.cc-resource-card__tags,
+	.cc-resource-card__tags li,
+	.cc-resource-card__detail {
+		transition: none;
+	}
+}
+
+/* --- Pagination ----------------------------------------------------------- */
+
+/* Figma (node 730:2696): centered, 5px gap, cells 45×50, radius 16. */
+.cc-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	overflow-anchor: auto;
+	/* Spacing from the card grid comes from the section's flex gap. */
+}
+
+.cc-pagination__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 45px;
+	height: 50px;
+	border: none;
+	border-radius: 16px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: 1.375rem;
+	color: var(--wp--preset--color--secondary);
+	background-color: var(--wp--preset--color--grey-light);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.cc-pagination__page.is-current {
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--secondary-light); /* #e8ecf1 */
+}
+
+/* --- Category view -------------------------------------------------------- */
+
+/* Figma category header (node 713:1712): back-link left-aligned; title + desc
+   full-width centered; all secondary (#1a3e6e). The title + desc are grouped in
+   .cc-category__header so they read as a tight pair, with the wider section gap
+   separating that group from the back-link, filters and grid. */
+.cc-category {
+	gap: 28px;
+}
+
+.cc-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* B2 Regular */
+	font-size: 1.125rem; /* 18px */
+	color: var(--wp--preset--color--secondary);
+	text-decoration: none;
+}
+
+.cc-back-link:hover {
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.cc-category__header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px; /* Figma: ~20px between title and description */
+}
+
+.cc-category__title {
+	font-weight: 600; /* H3 SemiBold */
+	font-size: clamp(1.75rem, 1.51rem + 0.83vw, 2.125rem); /* 28px → 34px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary);
+}
+
+.cc-category__desc {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 400; /* B1 Regular */
+	font-size: var(--wp--preset--font-size--large); /* 22px */
+	line-height: 1.2;
+	color: var(--wp--preset--color--secondary); /* was primary — Figma is secondary */
+}
+
+.cc-search-results__cta {
+	margin-top: 1rem;
+	text-align: center;
+}
+
+.cc-search-results__cta .wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 20px;
+	border: 1px solid var(--wp--preset--color--secondary);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--grey-light);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.cc-search-results__cta .wp-element-button:hover,
+.cc-search-results__cta .wp-element-button:focus-visible {
+	background-color: var(--wp--preset--color--primary-darker);
+	color: var(--wp--preset--color--grey-light);
+}
+
+/* --- Resource page responsive pass -----------------------------------------
+   Two frames exist in Figma: desktop (1440, node 802:3748) and mobile (390,
+   nodes 602:1375 / 777:2464). The intermediate 3-/2-column steps are scaffold
+   judgment; the ≤48em rules reproduce the mobile frame. ---------------------- */
+
+@media (max-width: 64em) {
+	/* max-width:315px still caps each card; the % basis just drops the column
+	   count. 3 topics / 3 resource cards per row. */
+	.cc-topic { flex-basis: calc(33.333% - 17px); }
+	.cc-resource-grid { grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+}
+
+/* ---- Mobile frame (≤48em) ------------------------------------------------- */
+@media (max-width: 48em) {
+	main.cc-resources {
+		overflow-x: clip;
+		max-width: 100%;
+	}
+
+	/* Crisis line: pills stack full-width and centre their content (mobile
+	   nodes 602:1443–1445). */
+	.cc-crisis-bar__pills {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+	.cc-crisis-pill .wp-block-button__link {
+		justify-content: center;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		font-size: 1.125rem; /* 18px */
+		white-space: normal;
+		text-align: center;
+	}
+
+	/* Hero search: input full-width, the Search pill centred beneath it at its
+	   natural width — NOT stretched (mobile node 602:1461). Examples text goes
+	   left-aligned (node 602:1468). */
+	.cc-resources-hero .cc-search { flex-wrap: wrap; justify-content: center; }
+	.cc-resources-hero .cc-search__form,
+	.cc-resources-hero .cc-search__form .wp-block-search__inside-wrapper {
+		flex-direction: column;
+	}
+	.cc-resources-hero .cc-search__form .wp-block-search__input {
+		height: 60px;
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+	.cc-resources-hero .cc-search__form .wp-block-search__button {
+		width: min(215px, 100%);
+		height: 60px;
+		align-self: center;
+		font-size: 1.375rem;
+	}
+	.cc-resources-hero .cc-search__field {
+		flex-basis: 100%;
+		max-width: none;
+		height: 48px;
+		max-height: 48px;
+	}
+	.cc-resources-hero .cc-search__submit {
+		width: auto;
+		height: 48px;
+		max-height: 48px;
+		align-self: auto;
+		padding: 0 32px;
+		font-size: 1.375rem; /* 22px */
+	}
+	.cc-resources-hero__examples { text-align: left; align-self: stretch; }
+
+	/* Section titles centre on mobile (nodes 771:1745 / 771:1799). */
+	.cc-topics__title,
+	.cc-browse__title { text-align: center; }
+
+	/* Browse by Topic: single-card carousel, one card fills the viewport
+	   (no side peek / blue “edges”), centered between the nav arrows. */
+	.cc-topics__carousel {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+	.cc-topics__viewport {
+		display: block;
+		overflow: hidden;
+		flex: 0 0 auto;
+		width: min(280px, calc(100% - 96px)); /* room for 36px arrows + gaps */
+		max-width: 280px;
+		min-width: 0;
+		box-sizing: border-box;
+		border-radius: 16px; /* match `.cc-topic` so clipping follows the card */
+	}
+	.cc-topics__grid {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		scrollbar-width: none; /* Firefox */
+		-webkit-overflow-scrolling: touch;
+	}
+	.cc-topics__grid::-webkit-scrollbar { display: none; }
+	.cc-topic {
+		flex: 0 0 100%;
+		width: 100%;
+		max-width: 100%;
+		min-width: 100%;
+		box-sizing: border-box;
+		min-height: 0;
+		padding: 20px 16px;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+	}
+	.cc-topic__title { font-size: 1.125rem; } /* 18px (mobile card) */
+	.cc-topic__desc { font-size: 0.875rem; }  /* 14px (mobile card) */
+	.cc-topics__nav {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: none;
+		border-radius: 9999px;
+		background-color: var(--wp--preset--color--secondary); /* #1a3e6e */
+		color: var(--wp--preset--color--base);
+		cursor: pointer;
+	}
+	.cc-topics__nav:disabled { opacity: 0.35; cursor: default; }
+
+	/* Filter row: "Filter By" centred on its own line, selects full-width and
+	   stacked (mobile node 602:1471). */
+	.cc-filters { flex-direction: column; align-items: stretch; gap: 10px; }
+	.cc-filters__label { text-align: center; margin-bottom: 6px; }
+	.cc-filter { display: flex; }
+	.cc-filter__trigger { width: 100%; min-width: 0; }
+	.cc-filter__panel { width: 100%; }
+
+	/* Resource cards: two columns hold up through large phones. */
+	.cc-resource-grid { grid-template-columns: repeat(2, 1fr); column-gap: 20px; }
+}
+
+/* ---- Narrow phones (≤37.5em): resource cards go single-column (node
+   602:1481 shows one 302px-wide card per row on the 390 frame). ------------- */
+@media (max-width: 37.5em) {
+	.cc-resource-grid { grid-template-columns: 1fr; }
+}
+
+/* Remaining clickable resource, phone, FAQ, and pagination controls. */
+header a,
+footer a,
+.cc-landing a,
+.cc-template a,
+.cc-resources a,
+.cc-landing button,
+.cc-template button,
+.cc-resources button {
+	transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cc-callout-banner__number a:hover,
+.cc-callout-banner__number a:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: underline;
+}
+.cc-crisis-pill .wp-block-button__link:hover,
+.cc-crisis-pill .wp-block-button__link:focus-visible,
+.cc-title-bar__phone .wp-block-button__link:hover,
+.cc-title-bar__phone .wp-block-button__link:focus-visible,
+.cc-resource-card__action:hover,
+.cc-resource-card__action:focus-visible {
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--primary-darker);
+}
+
+.cc-faq__item > summary:hover,
+.cc-faq__item > summary:focus-visible,
+.cc-faq__question:hover,
+.cc-faq__question:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-faq__item > summary:hover::before,
+.cc-faq__item > summary:focus-visible::before,
+.cc-faq__question:hover .cc-faq__icon,
+.cc-faq__question:focus-visible .cc-faq__icon {
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--primary-darker);
+}
+
+.cc-topic:hover,
+.cc-topic:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-pagination__page:hover,
+.cc-pagination__page:focus-visible {
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+.cc-back-link:hover,
+.cc-back-link:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+	text-decoration: underline;
+}
+
+.cc-footer__social .wp-block-social-link-anchor:hover,
+.cc-footer__social .wp-block-social-link-anchor:focus-visible {
+	color: var(--wp--preset--color--secondary-darker);
+}
+
+/* Keep keyboard focus visible even where the hover state changes only color. */
+.cc-nav-bar a:focus-visible,
+.cc-footer a:focus-visible,
+.cc-landing a:focus-visible,
+.cc-template a:focus-visible,
+.cc-resources a:focus-visible,
+.cc-landing button:focus-visible,
+.cc-template button:focus-visible,
+.cc-resources button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-darker);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	header a,
+	footer a,
+	.cc-landing a,
+	.cc-template a,
+	.cc-resources a,
+	.cc-landing button,
+	.cc-template button,
+	.cc-resources button {
+		transition: none;
+	}
+}
+
+/* Hero Image */
+@media (max-width: 781px) {
+    .cc-hero__media img {
+        height: 350px !important;
+        object-fit: cover !important;
+		
+    }
+
+    .cc-hero__gradient {
+        display: none;
+		
+    }
+}
+
+/* Story Section Image */
+.cc-story__media img {
+    object-fit: cover;
+    width: 100%;
+    height: 594px;
+    border-radius: 16px;
+}
+
+/* Join Us Cards Images */
+.cc-join-card__media img {
+    object-fit: cover;
+    width: 100%;
+    aspect-ratio: 482 / 386;
+    border-radius: 20px;
+}
+/* ==========================================================================
+   Site additions (Dec 2026): About, people grids, program / admin pages,
+   donate ideas, contact form, newsletter. Reuses theme tokens only.
+   ========================================================================== */
+.cc-placeholder { background: #fff3cd; color: #7a4b00; outline: 1px dashed #c58a00; padding: 0 4px; border-radius: 3px; font-weight: 600; }
+
+.cc-x-split .cc-split__media { height: auto; }
+.cc-x-split .cc-split__media img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; border-radius: 16px; display: block; }
+.cc-x-split .cc-split__text > * { margin: 0; }
+.cc-x-split .cc-split__text h2 { color: var(--wp--preset--color--primary); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.cc-x-bg-tertiary, .cc-x-bg-tertiary.cc-x-section { background: var(--wp--preset--color--tertiary); }
+.cc-x-bg-grey, .cc-x-bg-grey.cc-x-section { background: var(--wp--preset--color--grey); }
+
+.cc-x-section { padding: 50px clamp(1.75rem, -1.7279rem + 12.9412vw, 9.375rem); box-sizing: border-box; }
+.cc-x-section__inner { max-width: 1140px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+.cc-x-section__inner > * { margin: 0; }
+.cc-x-section__title { text-align: center; color: var(--wp--preset--color--secondary); font-weight: 700; font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem); text-transform: none; }
+.cc-x-section__title--caps { text-transform: uppercase; }
+.cc-x-section__intro { font-size: 1.125rem; line-height: 1.4; color: var(--wp--preset--color--secondary); }
+.cc-x-section h3 { color: var(--wp--preset--color--secondary); }
+.cc-x-section p a, .cc-x-split p a { color: var(--wp--preset--color--primary-dark); text-decoration: underline; }
+
+.cc-x-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.cc-x-card { background: var(--wp--preset--color--base); border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; box-shadow: 0 2px 10px rgba(9, 24, 39, .06); }
+.cc-x-cards--left .cc-x-card { align-items: flex-start; text-align: left; }
+.cc-x-card > * { margin: 0; }
+.cc-x-card__icon { width: 48px; height: 48px; }
+.cc-x-card__title { color: var(--wp--preset--color--primary); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; }
+.cc-x-card__text { color: var(--wp--preset--color--secondary); line-height: 1.35; }
+.cc-x-card__link a { color: var(--wp--preset--color--accent); font-weight: 600; }
+
+.cc-x-band { background: var(--wp--preset--color--secondary); padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cc-x-band > * { margin: 0; }
+.cc-x-band__title { color: var(--wp--preset--color--base); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
+.cc-x-band__note { color: var(--wp--preset--color--base); }
+.cc-x-band .wp-block-buttons { justify-content: center; }
+
+.cc-x-values { max-width: 900px; margin-inline: auto !important; color: var(--wp--preset--color--secondary); font-size: 1.125rem; line-height: 1.5; }
+.cc-x-values li + li { margin-top: 6px; }
+
+.cc-x-people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.cc-x-person { background: var(--wp--preset--color--primary); border-radius: 14px; padding: 14px 14px 16px; text-align: center; display: flex; flex-direction: column; gap: 4px; color: var(--wp--preset--color--base); }
+.cc-x-person:nth-child(even) { background: var(--wp--preset--color--secondary); }
+.cc-x-person > * { margin: 0; }
+.cc-x-person__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; display: block; border-radius: 6px; }
+.cc-x-person__nophoto { aspect-ratio: 4 / 5; background: var(--wp--preset--color--tertiary); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: .8rem; padding: 8px; }
+.cc-x-person__name { font-weight: 600; margin-top: 8px !important; }
+.cc-x-person__title { font-style: italic; font-size: .9rem; line-height: 1.25; }
+.cc-x-person__title .cc-placeholder { font-style: normal; font-size: .75rem; }
+
+.cc-x-partners img { width: 100%; height: auto; display: block; }
+
+.cc-x-ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cc-x-ideas .cc-x-card__title { color: var(--wp--preset--color--accent); font-size: 2rem; }
+
+.cc-x-steps { color: var(--wp--preset--color--secondary); font-size: 1.125rem; line-height: 1.5; max-width: 900px; }
+.cc-x-steps li + li { margin-top: 10px; }
+
+.cc-x-contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.cc-x-contact > * { margin: 0; }
+.cc-x-form { display: flex; flex-direction: column; gap: 14px; }
+.cc-x-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: var(--wp--preset--color--secondary); }
+.cc-x-form input, .cc-x-form textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--wp--preset--color--tertiary-dark); border-radius: 10px; background: #fff; }
+.cc-x-form button { align-self: flex-start; background: var(--wp--preset--color--accent); color: #fff; border: 0; border-radius: 999px; padding: 12px 28px; font: inherit; font-weight: 600; cursor: pointer; }
+.cc-x-form__status { padding: 12px 14px; border-radius: 10px; background: var(--wp--preset--color--tertiary); }
+.cc-x-hp { position: absolute; left: -9999px; }
+.cc-x-map iframe { width: 100%; height: 300px; border: 0; border-radius: 16px; }
+.cc-x-info p { margin: 0 0 10px; }
+
+.cc-x-newsletter { margin-top: 12px; max-width: 360px; }
+
+/* Get Help: keep the right-side image inside its column next to the numbers list. */
+.cc-about-faq .cc-about { min-width: 0; }
+.cc-about-faq figure.wp-block-image { margin: 0; max-width: 100%; }
+.cc-about-faq figure.wp-block-image img { width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 16px; display: block; }
+
+@media (max-width: 64em) {
+	.cc-x-people { grid-template-columns: repeat(3, 1fr); }
+	.cc-x-ideas { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 48em) {
+	.cc-x-split { flex-direction: column; }
+	.cc-x-split--reverse { flex-direction: column-reverse; }
+	.cc-x-people { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+	.cc-x-ideas { grid-template-columns: 1fr; }
+	.cc-x-contact { grid-template-columns: 1fr; }
+}
+.cc-x-people { max-width: 960px; margin-inline: auto; width: 100%; }
+.cc-x-section:has(+ .cc-x-split) { padding-bottom: 0; }
+.cc-x-section + .cc-x-split { padding-top: 30px; }
+.cc-x-split .cc-split__text p { font-size: 1.125rem; line-height: 1.4; }
+.cc-x-card__title { color: var(--wp--preset--color--primary) !important; }
+.cc-about-faq__inner > .cc-about { flex: 1 1 0; }
+.cc-about-faq__inner > .cc-gethelp-media { flex: 0 1 460px; align-self: center; }
+@media (max-width: 48em) { .cc-about-faq__inner > .cc-gethelp-media { flex-basis: auto; width: 100%; } }
