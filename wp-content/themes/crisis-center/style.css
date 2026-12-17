@@ -3816,3 +3816,10 @@ footer a,
 	.cc-topics__nav { width: 44px; height: 44px; }
 	.cc-x-card__link a { display: inline-block; padding-block: 13px; } /* Donate "GIVE HERE" */
 }
+
+/* Dec 16: About section anchors (old Mission/Vision/Values, Board, Junior Board links) land below the sticky header */
+#mission-vision-values, #board-of-directors, #junior-board { scroll-margin-top: 190px; }
+/* In the News list */
+.cc-x-news { font-family: var(--wp--preset--font-family--heading); color: var(--wp--preset--color--secondary); font-size: 1.125rem; line-height: 1.4; max-width: 900px; list-style: none; padding-left: 0; }
+.cc-x-news li { padding: 14px 0; border-bottom: 1px solid var(--wp--preset--color--tertiary); }
+.cc-x-news a { font-weight: 600; }
