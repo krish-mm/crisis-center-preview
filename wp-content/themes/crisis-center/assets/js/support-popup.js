@@ -80,6 +80,8 @@
 		var userOpened = false;   // the visitor opened it from the launcher
 		var dismissed = false;
 		var collapsed = false;    // phone: showing the launcher instead of auto-opening
+		var tag = document.getElementById( 'cc-support-popup-js' );
+		var noAuto = !! tag && tag.getAttribute( 'data-cc-support-autoopen' ) === 'off';
 
 		function rectsOverlap( a, b, pad ) {
 			return a.left < b.right + pad && b.left < a.right + pad && a.top < b.bottom + pad && b.top < a.bottom + pad;
@@ -154,6 +156,7 @@
 
 		function updateLauncher() {
 			if ( ! card.hidden ) { launcher.hidden = true; return; }
+			if ( noAuto ) { launcher.hidden = true; return; }
 			// Show the launcher once the popup has been closed, or while the auto-open waits for a clear spot.
 			var show = dismissed || autoWanted || collapsed;
 			launcher.hidden = ! show;
@@ -229,7 +232,11 @@
 			if ( e.key === 'Escape' && ! card.hidden ) { close(); }
 		} );
 
-		if ( store( true ) === '1' ) {
+		// Pages can turn the auto-open off (data-cc-support-autoopen="off" on the script tag):
+		// the menu then opens only from a button, and the floating heart launcher is not shown.
+		if ( noAuto ) {
+			launcher.hidden = true;
+		} else if ( store( true ) === '1' ) {
 			dismissed = true;
 			updateLauncher();
 		} else {
