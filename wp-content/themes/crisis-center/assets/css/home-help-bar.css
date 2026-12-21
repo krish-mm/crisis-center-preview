@@ -1,0 +1,149 @@
+/* Home: bottom-left help bar + "Other ways to get help" (Elizabeth, Dec 21).
+   Dock styles copied from /home-modern/ (home-modern.css), scoped to body.home.
+   Loaded only by index.html. */
+body.home {
+	--cch-white: var(--wp--preset--color--base);
+	--cch-ink: var(--wp--preset--color--secondary-darker);
+	--cch-coral: var(--wp--preset--color--accent);
+	--cch-coral-dark: var(--wp--preset--color--accent-dark);
+	--cch-head: var(--wp--preset--font-family--heading);
+	--cch-dock-h: 0px;
+}
+
+/* "Other ways to get help" button under the hero help card. */
+.cc-other-ways {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	align-self: flex-start;
+	min-height: 48px;
+	padding: 10px 20px;
+	border: 2px solid var(--wp--preset--color--secondary);
+	border-radius: 999px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--secondary);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	font-size: 1.125rem;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+}
+.cc-other-ways svg { width: 22px; height: 22px; flex: none; }
+.cc-other-ways:hover, .cc-other-ways:focus-visible {
+	background: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--base);
+}
+.cc-other-ways:focus-visible { outline: 3px solid var(--wp--preset--color--primary); outline-offset: 3px; }
+@media (max-width: 48em) {
+	.cc-other-ways { align-self: stretch; justify-content: center; }
+}
+
+/* Live indicator dot (from /home-modern/). */
+body.home .ccm-live {
+	position: relative;
+	flex: 0 0 12px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--primary);
+	box-shadow: 0 0 0 3px rgba(0, 165, 233, 0.25);
+}
+
+/* Help dock: bottom-left pill on desktop, full-width bar on phones/tablets. */
+body.home .ccm-dock {
+	position: fixed;
+	left: 20px;
+	bottom: 20px;
+	z-index: 89;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 8px 8px 18px;
+	border-radius: 999px;
+	background: rgba(9, 24, 39, 0.92);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 16px 40px rgba(9, 24, 39, 0.35);
+	color: var(--cch-white);
+	font-family: var(--cch-head);
+}
+body.home .ccm-dock p { margin: 0; }
+body.home .ccm-dock__status { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 17px; margin: 0 8px 0 0; white-space: nowrap; }
+body.home .ccm-dock__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 18px;
+	border-radius: 999px;
+	background: rgba(230, 248, 253, 0.12);
+	color: var(--cch-white);
+	font-weight: 600;
+	font-size: 18px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.4s;
+}
+body.home .ccm-dock__btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+body.home .ccm-dock__btn:hover { background: rgba(230, 248, 253, 0.22); }
+/* 988 matches the other hotline buttons (Elizabeth, Dec 21): no coral highlight. */
+body.home .ccm-dock__btn:focus-visible { outline: 3px solid var(--wp--preset--color--primary); outline-offset: 3px; }
+body.home button.ccm-dock__btn { border: 0; font-family: inherit; cursor: pointer; }
+body.home .ccm-dock__lbl-phone,
+body.home .ccm-dock__talk { display: none; }
+body.home .ccm-dock__talk svg { width: 20px; height: 20px; flex: none; }
+
+/* No floating heart launcher on Home: the menu opens from "Other ways to get help"
+   (desktop) or "Talk to us" in the bar (phones). */
+body.home .cc-support__launcher { display: none !important; }
+
+@media (max-width: 1100px) {
+	body.home .ccm-dock__text { display: none; }
+	body.home .ccm-dock__status { margin-right: 0; }
+}
+@media (max-width: 960px) {
+	body.home { --cch-dock-h: 72px; }
+	body.home .ccm-dock {
+		left: 0; right: 0; bottom: 0;
+		border-radius: 20px 20px 0 0;
+		padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+		background: var(--cch-ink);
+	}
+	body.home .ccm-dock__status { display: none; }
+	body.home .ccm-dock__btn { flex: 1 1 0; justify-content: center; min-height: 52px; padding: 0 12px; }
+	body.home .ccm-dock__lbl-desktop,
+	body.home .ccm-dock__line2 { display: none; }
+	body.home .ccm-dock__lbl-phone { display: inline; }
+	body.home .ccm-dock__talk { display: inline-flex; background: rgba(230, 248, 253, 0.14); box-shadow: inset 0 0 0 1.5px rgba(230, 248, 253, 0.45); }
+	body.home .ccm-dock__talk[aria-expanded="true"] { background: rgba(230, 248, 253, 0.28); }
+	body.home footer.wp-block-template-part { padding-bottom: var(--cch-dock-h); }
+	/* Menu as a bottom sheet just above the bar (as on /home-modern/). */
+	body.home .cc-support {
+		z-index: 110;
+		left: 0; right: 0;
+		bottom: calc(var(--cch-dock-h) + env(safe-area-inset-bottom, 0px));
+		transform: none;
+	}
+	body.home .cc-support__card {
+		width: 100%;
+		max-width: none;
+		border-radius: 22px 22px 0 0;
+		border-bottom: 0;
+		max-height: calc(100vh - 230px);
+		max-height: calc(100dvh - 230px);
+		box-shadow: 0 -12px 40px rgba(9, 24, 39, 0.3);
+	}
+}
+@media (max-width: 600px) {
+	body.home .ccm-dock__btn { font-size: 16px; padding: 0 8px; gap: 6px; }
+}
+/* "We're here for you" menu on Home: 988 uses the same style as the other numbers. */
+body.home .cc-support__call--primary,
+body.home .cc-support__call--primary:hover {
+	background: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+body.home .cc-support__call--primary:hover { background: var(--wp--preset--color--tertiary); }
+
+@media print { body.home .ccm-dock { display: none; } }
