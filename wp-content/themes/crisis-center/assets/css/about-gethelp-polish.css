@@ -1,0 +1,13 @@
+/* About Us & Get Help Now polish (Elizabeth, Dec 21). Loaded by about/, staff/ and get-help/. */
+
+/* Person cards (Board, Junior Board, Staff): solid dark blue instead of alternating azure. */
+.cc-x-person { background-color: var(--wp--preset--color--secondary); }
+
+/* About Us Vision & Values: keep the last words together so "crisis" / "change" never sit alone. */
+.cc-nowrap { white-space: nowrap; }
+
+/* Wider gap between the left text and the right photo (desktop; phones stay stacked). */
+@media (min-width: 48.0625em) {
+	.cc-split.cc-x-split { gap: 72px; }            /* was 25px */
+	.cc-about-faq__inner { gap: 64px; }           /* was 10px */
+}
