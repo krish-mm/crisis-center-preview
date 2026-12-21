@@ -937,5 +937,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 //# sourceURL=https://krishm.com/crisis-center-preview/wp-includes/js/wp-emoji-loader.min.js
 </script>
 <script id="cc-preview-forms">(function(){var note="Forms are disabled in this preview.";document.addEventListener("submit",function(e){var f=e.target;if(f.closest&&f.closest(".cc-x-newsletter"))return;e.preventDefault();e.stopImmediatePropagation();if(f.classList.contains("cc-x-form")){var s=f.querySelector(".cc-prev-note");if(!s){s=document.createElement("p");s.className="cc-x-form__status cc-prev-note";s.setAttribute("role","status");s.textContent=note;f.prepend(s);}}},true);document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("form.cc-x-form").forEach(function(f){f.setAttribute("action","#");var b=f.querySelector("button[type=submit]");if(b){b.setAttribute("aria-disabled","true");b.title=note;}});});})();</script>
+<script id='cc-home-impact-countup-js' src='/crisis-center-preview/wp-content/themes/crisis-center/assets/js/home-impact-countup.js?ver=1'></script>
 </body>
 </html>
