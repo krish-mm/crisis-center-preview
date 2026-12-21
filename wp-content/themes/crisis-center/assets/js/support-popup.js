@@ -12,12 +12,14 @@
 	var phone = window.matchMedia( '(max-width: 60em)' );
 
 	// Numbers as linked on the site: crisis line bar (tel:+12053237777, tel:+12053237273, tel:988),
-	// /youth-talk-line/ (tel:+12053285465).
+	// /youth-talk-line/ (tel:+12053285465), /senior-talk-line/ (tel:+12053288255).
 	var LINES = [
 		{ name: '988 Suicide & Crisis Lifeline', number: 'Call or text 988', tel: '988', label: 'Call 988', note: '24/7', primary: true },
 		{ name: 'Crisis & Suicide Line', number: '205-323-7777', tel: '+12053237777', label: 'Call the Crisis & Suicide Line at 205-323-7777', note: '24/7' },
 		{ name: 'Rape Response', number: '205-323-7273', tel: '+12053237273', label: 'Call Rape Response at 205-323-7273', note: '24/7' },
-		{ name: 'Youth Talk Line', number: '205-328-5465', tel: '+12053285465', label: 'Call the Youth Talk Line at 205-328-5465', note: [ 'Ages 6–18', '3–10 PM daily' ] }
+		{ name: 'Youth Talk Line', number: '205-328-5465', tel: '+12053285465', label: 'Call the Youth Talk Line at 205-328-5465', note: [ 'Ages 6–18', '3–10 PM daily' ] },
+		// /senior-talk-line/ (tel:+12053288255). The site gives no hours for this line, so no note.
+		{ name: 'Senior Talk Line', number: '205-328-8255', tel: '+12053288255', label: 'Call the Senior Talk Line at 205-328-8255', note: '' }
 	];
 
 	var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';

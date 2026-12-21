@@ -87,8 +87,7 @@ body.home .ccm-dock__btn {
 }
 body.home .ccm-dock__btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 body.home .ccm-dock__btn:hover { background: rgba(230, 248, 253, 0.22); }
-body.home .ccm-dock__btn--primary { background: var(--cch-coral); }
-body.home .ccm-dock__btn--primary:hover { background: var(--cch-coral-dark); }
+/* 988 matches the other hotline buttons (Elizabeth, Dec 21): no coral highlight. */
 body.home .ccm-dock__btn:focus-visible { outline: 3px solid var(--wp--preset--color--primary); outline-offset: 3px; }
 body.home button.ccm-dock__btn { border: 0; font-family: inherit; cursor: pointer; }
 body.home .ccm-dock__lbl-phone,
@@ -139,4 +138,12 @@ body.home .cc-support__launcher { display: none !important; }
 @media (max-width: 600px) {
 	body.home .ccm-dock__btn { font-size: 16px; padding: 0 8px; gap: 6px; }
 }
+/* "We're here for you" menu on Home: 988 uses the same style as the other numbers. */
+body.home .cc-support__call--primary,
+body.home .cc-support__call--primary:hover {
+	background: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+body.home .cc-support__call--primary:hover { background: var(--wp--preset--color--tertiary); }
+
 @media print { body.home .ccm-dock { display: none; } }
