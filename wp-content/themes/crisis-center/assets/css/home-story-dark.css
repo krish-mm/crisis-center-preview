@@ -1,0 +1,129 @@
+/* Homepage "One call can change everything": darker modern layout on brand dark blue #00558c
+   (Elizabeth, Dec 21). Linked only from index.html. */
+
+.cc-story {
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: clamp(40px, 6vw, 96px);
+	align-items: center;
+	justify-content: center;
+	padding: clamp(72px, 8vw, 128px) clamp(1.75rem, -1.7279rem + 12.9412vw, 8.625rem);
+	background:
+		radial-gradient(70% 90% at 15% 50%, rgba(0, 165, 233, 0.25), transparent 60%),
+		#00558c;
+	color: #ffffff;
+}
+
+/* Photo: circle with soft call ripples, as in /home-modern/. */
+.cc-story .cc-story__media {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	max-width: none;
+	aspect-ratio: auto;
+	border-radius: 0;
+}
+
+.cc-story .cc-story__media figure {
+	position: relative;
+	width: min(420px, 82%);
+	aspect-ratio: 1;
+	margin: 0;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35), 0 0 0 8px rgba(230, 248, 253, 0.08);
+}
+
+.cc-story .cc-story__media img {
+	width: 100%;
+	height: 115%;
+	object-fit: cover;
+	object-position: 50% 30%;
+	border-radius: 0;
+}
+
+.cc-story__ripples {
+	position: absolute;
+	width: min(440px, 86%);
+	aspect-ratio: 1;
+	pointer-events: none;
+}
+
+.cc-story__ripples span {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1.5px solid rgba(0, 165, 233, 0.45);
+	opacity: 0;
+	animation: cc-story-ripple 9s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.cc-story__ripples span:nth-child(2) { animation-delay: 3s; }
+.cc-story__ripples span:nth-child(3) { animation-delay: 6s; }
+
+@keyframes cc-story-ripple {
+	0%   { transform: scale(0.75); opacity: 0; }
+	15%  { opacity: 0.8; }
+	100% { transform: scale(1.45); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-story__ripples span { animation: none; opacity: 0.35; }
+}
+
+/* Text: modern type, light on the dark blue. */
+.cc-story .cc-story__content {
+	display: grid;
+	gap: 18px;
+	max-width: 640px;
+}
+
+.cc-story .cc-story__heading {
+	font-weight: 700;
+	font-size: clamp(30px, 4.2vw, 54px);
+	line-height: 1.02;
+	letter-spacing: -0.01em;
+	color: #ffffff;
+}
+
+.cc-story .cc-quote {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	font-size: clamp(24px, 2.4vw, 34px);
+	line-height: 1.25;
+	color: #ffffff;
+	padding-left: 22px;
+	border-left: 4px solid var(--wp--preset--color--accent);
+}
+
+.cc-story .cc-attribution {
+	font-size: 16px;
+	color: var(--wp--preset--color--primary-light); /* #e6f8fd */
+	padding-left: 26px;
+}
+
+.cc-story .cc-story__body {
+	font-size: clamp(17px, 1.3vw, 19px);
+	line-height: 1.65;
+	color: var(--wp--preset--color--primary-light); /* #e6f8fd */
+}
+
+@media (max-width: 960px) {
+	.cc-story {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cc-story .cc-story__media {
+		order: 0;
+		width: 100%;
+		aspect-ratio: auto;
+	}
+	.cc-story .cc-story__content {
+		order: 1;
+		max-width: none;
+	}
+	.cc-story .cc-story__media figure { width: min(280px, 76%); }
+	.cc-story__ripples { width: min(340px, 90%); }
+	.cc-story .cc-quote { font-size: 24px; padding-left: 16px; }
+	.cc-story .cc-attribution { padding-left: 20px; }
+}
