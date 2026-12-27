@@ -1,0 +1,129 @@
+/* /home-modern/ demo: Elizabeth's Dec 21 requests, keeping the modern mobile-dynamic
+   layout (dark hero, breathing orb, bottom help bar on phones).
+   Loaded only by home-modern/index.html, after home-modern.css. */
+
+/* Hero 988 row: same white row as the other hotlines (no coral highlight). */
+.cc-home-modern .ccm-help__lines li:last-child .ccm-line { background: var(--ccm-white); color: var(--ccm-ink); }
+.cc-home-modern .ccm-help__lines li:last-child .ccm-line__icon { background: var(--ccm-sky); color: var(--ccm-ink); }
+.cc-home-modern .ccm-help__lines li:last-child .ccm-line__go { color: var(--ccm-blue-dark); }
+.cc-home-modern .ccm-help__lines li:last-child .ccm-line:hover { background: var(--ccm-white); }
+
+/* Help bar: 988 matches the other buttons (no coral, no breathing glow). */
+.cc-home-modern .ccm-dock__btn--primary,
+.cc-home-modern .ccm-dock__btn--primary:hover { background: rgba(230, 248, 253, 0.12); animation: none; }
+.cc-home-modern .ccm-dock__btn--primary:hover { background: rgba(230, 248, 253, 0.22); }
+
+/* "We're here for you" menu: 988 uses the same style as the other numbers. */
+.cc-home-modern .cc-support__call--primary,
+.cc-home-modern .cc-support__call--primary:hover {
+	background: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+.cc-home-modern .cc-support__call--primary:hover { background: var(--wp--preset--color--tertiary); }
+
+/* No floating heart launcher: the menu opens from "Other ways to get help" or "Talk to us". */
+.cc-home-modern .cc-support__launcher { display: none !important; }
+
+/* "Other ways to get help" button under the hero help card. */
+.ccm-other-ways {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 16px;
+	min-height: 48px;
+	padding: 10px 20px;
+	border: 2px solid rgba(230, 248, 253, 0.7);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ccm-white);
+	font-family: var(--ccm-head);
+	font-weight: 600;
+	font-size: 1.125rem;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s;
+}
+.ccm-other-ways svg { width: 22px; height: 22px; flex: none; }
+.ccm-other-ways:hover, .ccm-other-ways:focus-visible { background: var(--ccm-white); color: var(--ccm-ink); }
+.ccm-other-ways:focus-visible { outline: 3px solid var(--ccm-blue); outline-offset: 3px; }
+.ccm-other-ways[aria-expanded="true"] { background: rgba(230, 248, 253, 0.18); }
+@media (max-width: 640px) {
+	.ccm-other-ways { display: flex; width: 100%; justify-content: center; }
+}
+
+/* "Get Help Now": slow, soft pulsing coral ring. */
+@keyframes ccm-cta-pulse {
+	0%   { box-shadow: 0 0 0 0 rgba(223, 97, 100, 0.5); }
+	70%  { box-shadow: 0 0 0 14px rgba(223, 97, 100, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(223, 97, 100, 0); }
+}
+.cc-home-modern .ccm-cta__btn--accent { animation: ccm-cta-pulse 2.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+	.cc-home-modern .ccm-cta__btn--accent {
+		animation: none;
+		box-shadow: 0 0 0 4px rgba(223, 97, 100, 0.25);
+	}
+}
+
+/* Hero visual: Calm Voice Waveforms animated SVG inside the modern arch frame,
+   replacing the two-hands photo. Same drift as the homepage hero. */
+.ccm-arch--waves .ccm-arch__art { position: absolute; inset: 0; }
+.ccm-arch--waves .ccm-arch__art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ccm-arch--waves::after { background: none; }
+.ccm-arch--waves .wv { animation-timing-function: linear; animation-iteration-count: infinite; }
+.ccm-arch--waves .wv-1, .ccm-arch--waves .wv-l1 { animation-name: ccm-wv-left;  animation-duration: 26s; }
+.ccm-arch--waves .wv-2                          { animation-name: ccm-wv-right; animation-duration: 34s; }
+.ccm-arch--waves .wv-3, .ccm-arch--waves .wv-l2 { animation-name: ccm-wv-left;  animation-duration: 30s; }
+.ccm-arch--waves .wv-4, .ccm-arch--waves .wv-l3 { animation-name: ccm-wv-right; animation-duration: 38s; }
+.ccm-arch--waves .wv-5                          { animation-name: ccm-wv-left;  animation-duration: 44s; }
+@keyframes ccm-wv-left  { from { transform: translateX(0); } to { transform: translateX(-720px); } }
+@keyframes ccm-wv-right { from { transform: translateX(-720px); } to { transform: translateX(0); } }
+.ccm-arch--waves .wv-warm { transform-box: view-box; transform-origin: 470px 250px; animation: ccm-wv-warm 11s ease-in-out infinite; }
+@keyframes ccm-wv-warm { 0%, 100% { opacity: 0.7; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+	.ccm-arch--waves .wv, .ccm-arch--waves .wv-warm { animation: none !important; }
+}
+
+/* Programs & Services: uniform-sized cards in a grid, no sideways swipe on phones. */
+.cc-home-modern .ccm-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 340px; }
+@media (max-width: 1100px) {
+	.cc-home-modern .ccm-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 320px; }
+}
+@media (max-width: 640px) {
+	.cc-home-modern .ccm-services { padding-left: 20px; padding-right: 20px; }
+	.cc-home-modern .ccm-services .ccm-head { padding: 0; }
+	.cc-home-modern .ccm-bento {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: 360px;
+		gap: 18px;
+		overflow: visible;
+		padding: 0;
+		scroll-snap-type: none;
+	}
+	.cc-home-modern .ccm-card { flex: none; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+}
+
+/* "One call can change everything": brand dark blue #00558c. */
+.cc-home-modern .ccm-story {
+	background:
+		radial-gradient(70% 90% at 15% 50%, rgba(0, 165, 233, 0.25), transparent 60%),
+		#00558c;
+}
+
+/* Phones: keep "Other ways to get help" above the fixed bottom help bar on first load. */
+@media (max-width: 640px) {
+	.cc-home-modern .ccm-hero { padding-top: 8px; }
+	.cc-home-modern .ccm-hero__subtitle { margin-top: 8px !important; }
+	.cc-home-modern .ccm-help { margin-top: 10px; }
+	.ccm-other-ways { margin-top: 10px; }
+}
+
+/* Phones: the "Text 988" row in the help menu uses the same neutral row as the other hotlines (no pink tint). */
+.cc-home-modern .cc-support__call--text,
+.cc-home-modern .cc-support__call--text:hover,
+.cc-home-modern .cc-support__call--text:focus-visible {
+	background: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+.cc-home-modern .cc-support__call--text:hover { background: var(--wp--preset--color--tertiary); }

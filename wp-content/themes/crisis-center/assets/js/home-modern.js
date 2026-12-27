@@ -20,14 +20,16 @@
 		}, { threshold: [ 0, 0.6, 1 ], rootMargin: '-' + top + 'px 0px 0px 0px' } ).observe( help );
 	}
 
-	/* ---- Phones: "Talk to us" in the help bar opens the support popup as a bottom sheet.
+	/* ---- Phones: "Talk to us" in the help bar (and "Other ways to get help") opens the support popup as a bottom sheet.
 	   Also adds a "Text 988" option (sms:988) under the 988 call row, on this page only. ---- */
 	( function () {
 		if ( document.readyState === 'loading' ) { document.addEventListener( 'DOMContentLoaded', setup ); } else { setup(); }
 		function setup() {
 		var talk = document.querySelector( '.ccm-dock__talk' );
+		// "Other ways to get help" under the hero help card also opens the menu (desktop too).
+		var openers = Array.prototype.slice.call( document.querySelectorAll( '[data-cc-support-open]' ) );
 		var root = document.querySelector( '.cc-support' );
-		if ( ! talk || ! root ) { if ( talk ) { talk.hidden = true; } return; }
+		if ( ! openers.length || ! root ) { if ( talk ) { talk.hidden = true; } return; }
 		var card = root.querySelector( '.cc-support__card' );
 		var closeBtn = root.querySelector( '.cc-support__close' );
 		var list = root.querySelector( '.cc-support__list' );
@@ -43,9 +45,9 @@
 			first.parentNode.insertBefore( li, first.nextSibling );
 		}
 		function isOpen() { return ! card.hidden; }
-		function sync() { talk.setAttribute( 'aria-expanded', isOpen() ? 'true' : 'false' ); }
+		function sync() { openers.forEach( function ( b ) { b.setAttribute( 'aria-expanded', isOpen() ? 'true' : 'false' ); } ); }
 		new MutationObserver( sync ).observe( card, { attributes: true, attributeFilter: [ 'hidden' ] } );
-		talk.addEventListener( 'click', function () {
+		openers.forEach( function ( talk ) { talk.addEventListener( 'click', function () {
 			if ( isOpen() ) { closeBtn.click(); talk.focus(); return; }
 			var launcher = root.querySelector( '.cc-support__launcher' );
 			if ( launcher ) {
@@ -55,11 +57,12 @@
 				launcher.hidden = wasHidden;
 			}
 			sync();
-		} );
+		} ); } );
 		// Tap outside the sheet (and outside the bar) closes it, on phones only.
 		document.addEventListener( 'click', function ( e ) {
 			if ( ! phoneBar.matches || ! isOpen() ) { return; }
 			if ( root.contains( e.target ) || ( dock && dock.contains( e.target ) ) ) { return; }
+			if ( e.target.closest && e.target.closest( '[data-cc-support-open]' ) ) { return; } // its own button toggles it
 			closeBtn.click();
 		} );
 		sync();
