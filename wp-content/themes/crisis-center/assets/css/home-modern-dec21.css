@@ -113,6 +113,8 @@
 
 /* Phones: keep "Other ways to get help" above the fixed bottom help bar on first load. */
 @media (max-width: 640px) {
-	.cc-home-modern .ccm-hero { padding-top: 16px; }
-	.cc-home-modern .ccm-help { margin-top: 16px; }
+	.cc-home-modern .ccm-hero { padding-top: 8px; }
+	.cc-home-modern .ccm-hero__subtitle { margin-top: 8px !important; }
+	.cc-home-modern .ccm-help { margin-top: 10px; }
+	.ccm-other-ways { margin-top: 10px; }
 }
