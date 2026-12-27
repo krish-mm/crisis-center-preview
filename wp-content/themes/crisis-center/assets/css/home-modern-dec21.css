@@ -118,3 +118,12 @@
 	.cc-home-modern .ccm-help { margin-top: 10px; }
 	.ccm-other-ways { margin-top: 10px; }
 }
+
+/* Phones: the "Text 988" row in the help menu uses the same neutral row as the other hotlines (no pink tint). */
+.cc-home-modern .cc-support__call--text,
+.cc-home-modern .cc-support__call--text:hover,
+.cc-home-modern .cc-support__call--text:focus-visible {
+	background: var(--wp--preset--color--secondary-light);
+	color: var(--wp--preset--color--secondary-darker);
+}
+.cc-home-modern .cc-support__call--text:hover { background: var(--wp--preset--color--tertiary); }
